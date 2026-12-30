@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mariana Photographer</title>
+<meta name="claude:search" content="Sitio de fotografía de retratos y eventos en español, minimalista y claro. Una cámara réflex con acabado fotográfico gira al bajar y se esconde detrás de un anillo de fotos, que se abre a los lados, cae en espiral y se apila en las esquinas. El fondo es una película iridiscente. Después hay un muro de fotos que se arrastra sin fin, los servicios y el contacto. Portafolio, landing con scroll 3D y parallax.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
+<meta name="darkreader-lock">
+<link rel="icon" href="icono-192.png">
+<meta name="theme-color" content="#f3f3f2">
+<meta name="description" content="Retratos y eventos. Fotografía de Mariana.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+<a class="saltar" href="#fotos">Ir a las fotos</a>
+
+<div class="telon" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"></svg></div>
+<canvas id="pelicula" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<div class="tercios" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="barra">
+  <a href="#inicio" class="firma" data-af>Mariana Photographer</a>
+  <nav aria-label="Principal">
+    <a href="#fotos" data-af>Fotos</a>
+    <a href="#servicios" data-af>Servicios</a>
+    <a href="colecciones.html" data-af>Colecciones</a>
+    <a href="#contacto" data-af>Contacto</a>
+    <a href="reservar.html" class="a-reservar" data-af>Reservar</a>
+  </nav>
+  <button type="button" class="abre-menu" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+<!-- Menú de teléfono -->
+<dialog class="menu" id="menu" aria-label="Menú">
+  <div class="cab-m"><span>Mariana Photographer</span><button type="button" class="cierra-menu" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button></div>
+  <ul>
+    <li><a href="#inicio" aria-current="page">Inicio</a></li>
+    <li><a href="#fotos">Fotos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="colecciones.html">Colecciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="pie-m"><a class="reserva-m a-reservar" href="reservar.html">Reservar</a></div>
+</dialog>
+
+
+<canvas id="camara" aria-hidden="true"></canvas>
+
+<main>
+  <!-- 1. La cámara gira, se esconde y deja paso a las fotos -->
+  <section class="viaje" id="inicio" aria-label="Una cámara que gira al bajar y deja paso a las fotos">
+    <div class="escena">
+      <h1 class="gigante"><span>Mariana</span><span>Photographer</span></h1>
+      <p class="entrada">Fotografía de retratos y eventos</p>
+      <p class="baja">Baja para girarla</p>
+    </div>
+    <!-- capa por delante de la cámara -->
+    <div class="delante">
+      <p class="todo"><span>Todo esto para</span> <span>detener un</span> <span>instante</span></p>
+      <div class="sueltas" aria-hidden="true"></div>
+      <p class="pie-foto" aria-live="off"></p>
+    </div>
+    <img class="revelada" src="img/boda.jpg" alt="Pareja abrazada en su primer baile, a contraluz">
+  </section>
+
+  <!-- 2. Muro infinito -->
+  <section class="muro" id="fotos" aria-label="Fotos">
+    <div class="ventana">
+      <div class="plano"></div>
+      <p class="pista">Arrastra en cualquier dirección</p>
+    </div>
+  </section>
+
+  <!-- 3. Declaración -->
+  <section class="frase">
+    <div class="flota f1" data-vel="-.32" data-prof="26" data-giro="-5"><img src="img/ventana.jpg" alt="Mujer de perfil junto a una ventana"></div>
+    <div class="flota f2" data-vel=".22" data-prof="10" data-giro="3"><img src="img/lluvia.jpg" alt="Luces de la calle tras un vidrio con lluvia"></div>
+    <div class="flota f3" data-vel="-.5" data-prof="40" data-giro="6"><img src="img/copas.jpg" alt="Dos copas de champaña"></div>
+    <div class="flota f4" data-vel=".12" data-prof="16" data-giro="-3"><img src="img/luces.jpg" alt="Guirnaldas de luces al atardecer"></div>
+    <p>Quiero que dentro de treinta años alguien encuentre esta foto en un cajón y escuche otra vez cómo sonaba esa noche.</p>
+  </section>
+
+  <!-- 4. Servicios -->
+  <section class="servicios" id="servicios">
+    <h2 class="oculto">Servicios</h2>
+    <a class="fila" href="#contacto" data-foto="img/perfil.jpg"><span class="palabra">Retratos</span><span class="detalle">En estudio, en tu casa o en la calle que siempre cruzas</span></a>
+    <a class="fila" href="#contacto" data-foto="img/manos.jpg"><span class="palabra">Bodas</span><span class="detalle">Desde que alguien plancha la camisa hasta la última canción</span></a>
+    <a class="fila" href="#contacto" data-foto="img/bola.jpg"><span class="palabra">Quince años</span><span class="detalle">El vals, y sobre todo lo que pasa después del vals</span></a>
+    <a class="fila" href="#contacto" data-foto="img/velas.jpg"><span class="palabra">Cenas</span><span class="detalle">Con la luz que ya está en la mesa y sin interrumpir</span></a>
+    <div class="sigue" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- 5. Contacto: la cámara vuelve, de espaldas y con la pantalla encendida -->
+  <section class="contacto" id="contacto">
+    <div class="escena">
+      <h2 class="gigante"><span>Te toca</span></h2>
+      <div class="datos">
+        <p>Cuéntame qué quieres recordar y qué día es.</p>
+        <dl>
+          <div><dt>Correo</dt><dd><a href="mailto:hola@ejemplo.com" data-af>hola@ejemplo.com</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="tel:+15555550142" data-af>+1 555 555 0142</a></dd></div>
+          <div><dt>Instagram</dt><dd>@ejemplo</dd></div>
+        </dl>
+        <div class="botones"><a href="reservar.html" class="a-reservar" data-af>Reservar una fecha</a><button type="button" id="disparar" data-af>Disparar</button></div>
+        <p class="nota">Las fotos y los datos de contacto de esta página son de muestra.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="#inicio" class="arriba" data-af>Volver al inicio</a>
+  <nav class="legales" data-pag="legal.html" aria-label="Legal"></nav>
+  <div class="credito">
+    <p>Orlando, FL</p>
+    <p>© <span data-ano>2027</span> Mariana Photographer</p>
+    <p><span>Desarrollado por</span> <a href="https://otredev.pages.dev/" target="_blank" rel="noopener" data-af title="OtreDev | Web Development, Apps &amp; AI Automation in Orlando, FL">OtreDev</a></p>
+  </div>
+  <p class="cierre" aria-hidden="true">Photographer</p>
+</footer>
+
+<div class="flash" aria-hidden="true"></div>
+<div class="enfoque" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<dialog class="ampliada" aria-label="Foto ampliada">
+  <img alt="">
+  <button type="button" class="ant" aria-label="Foto anterior"><svg viewBox="0 0 28 28"><path d="M17 5 8 14l9 9"/></svg></button>
+  <button type="button" class="sig" aria-label="Foto siguiente"><svg viewBox="0 0 28 28"><path d="m11 5 9 9-9 9"/></svg></button>
+  <button type="button" class="cer" aria-label="Cerrar"><svg viewBox="0 0 28 28"><path d="M6 6l16 16M22 6 6 22"/></svg></button>
+</dialog>
+
+<script src="datos.js"></script>
+<script src="js/idioma.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/proteger.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/pelicula.js"></script>
+<script src="js/esquinas.js"></script>
+<script src="js/camara.js"></script>
+<script src="js/fotos.js"></script>
+<script src="js/sitio.js"></script>
+</body>
+</html>

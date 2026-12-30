@@ -1,0 +1,21 @@
+/* menu.css: botón de tres líneas y menú a pantalla completa para el teléfono. */
+.abre-menu, .menu { display: none; }
+@media (max-width: 760px) {
+  header nav { display: none !important; }
+  .abre-menu { display: grid; gap: 6px; align-content: center; justify-items: end; width: 48px; height: 48px; margin-right: -4px; padding: 0 4px 0 0; background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .abre-menu i { display: block; width: 26px; height: 2px; background: currentColor; } .abre-menu i:nth-child(2) { width: 18px; } .abre-menu:active i { width: 26px; }
+  header a.firma, header #sitio { font-size: 16px; white-space: nowrap; }
+}
+.menu[open] { display: flex; flex-direction: column; }
+.menu { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0 16px max(20px, env(safe-area-inset-bottom)); box-sizing: border-box; border: 0; background: #fff; color: #101113; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; overflow-y: auto; overscroll-behavior: contain; color-scheme: only light; }
+.menu::backdrop { background: #fff; }
+.menu .cab-m { display: flex; justify-content: space-between; align-items: center; min-height: 64px; flex: none; font-size: 16px; font-weight: 500; }
+.cierra-menu { width: 48px; height: 48px; margin-right: -11px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
+.menu ul { list-style: none; margin: auto 0; padding: 12px 0; }
+.menu li a { display: flex; align-items: center; min-height: clamp(52px, 9.6dvh, 78px); font-size: clamp(32px, 7.4dvh, 54px); line-height: 1.05; font-weight: 640; font-stretch: 118%; letter-spacing: -.04em; color: inherit; text-decoration: none; }
+.menu li a[aria-current] { color: #2433ff; } .menu li a:active { color: #2433ff; }
+.menu .pie-m { display: flex; gap: 10px; align-items: stretch; flex: none; } .menu .pie-m .reserva-m { flex: 1; display: grid; place-items: center; min-height: 56px; background: #2433ff; color: #fff; font-size: 18px; font-weight: 600; font-stretch: 110%; letter-spacing: -.01em; text-decoration: none; }
+.menu .pie-m .idioma { flex: none; min-height: 56px; padding: 0 20px; border: 1px solid #101113; background: none; color: #101113; font: 500 17px Archivo, sans-serif; cursor: pointer; } .menu .pie-m .idioma span:first-child { display: inline; } .menu .pie-m .idioma span:last-child { display: none; }
+.menu :focus-visible, .abre-menu:focus-visible { outline: 2px solid #2433ff; outline-offset: 2px; }
+.con-menu { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { .menu[open] { animation: baja-m .28s cubic-bezier(.2, .8, .2, 1); } .menu.sale { opacity: 0; transition: opacity .17s; } @keyframes baja-m { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } } }

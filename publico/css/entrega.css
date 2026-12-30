@@ -1,0 +1,35 @@
+@font-face { font-family: Archivo; src: url(../fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+.ent-pagina { margin: 0; background: #fff; color: #000; color-scheme: only light; }
+.ent { font: 400 16px/1.5 Archivo, sans-serif; background: #fff; color: #000; min-height: 100vh; min-height: 100dvh; padding: 20px clamp(16px, 4vw, 56px) 80px; box-sizing: border-box; }
+.ent *, .ent-visor * { box-sizing: border-box; }
+.ent a { color: inherit; }
+.ent .marca { font-weight: 600; font-stretch: 115%; }
+.ent header { padding: clamp(48px, 10vh, 120px) 0 36px; max-width: 900px; }
+.ent h1 { margin: 0; font-size: clamp(38px, 8vw, 92px); line-height: 1; font-weight: 700; font-stretch: 120%; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.ent header p { max-width: 60ch; margin: 22px 0 0; white-space: pre-line; }
+.ent .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 10px; }
+.ent .bot { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; font: 600 16px Archivo, sans-serif; text-decoration: none; border: 1px solid #000; background: #fff; color: #000; cursor: pointer; }
+.ent .bot.fuerte { background: #2433ff; border-color: #2433ff; color: #fff; }
+.ent .chico { color: #555; font-size: 14px; margin: 0; }
+.ent .fotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.ent .fotos::after { content: ''; flex-grow: 1e4; }
+.ent .fotos button { position: relative; padding: 0; border: 0; background: #eee; cursor: zoom-in; min-width: 0; height: auto; }
+.ent .fotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ent .otros { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid #ccc; }
+.ent .otros li { display: flex; gap: 16px; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid #ccc; }
+.ent .otros span { min-width: 0; overflow-wrap: anywhere; } .ent .otros small { color: #555; display: block; }
+.ent form { max-width: 420px; display: grid; gap: 12px; margin-top: 30px; }
+.ent input { font: 400 18px Archivo, sans-serif; height: 52px; padding: 0 14px; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; width: 100%; }
+.ent .mal { color: #b3121d; margin: 0; }
+.ent-visor { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: #fff; color: #000; font: 400 15px Archivo, sans-serif; }
+.ent-visor[open] { display: grid; grid-template-rows: 56px minmax(0, 1fr) 64px; }
+.ent-visor::backdrop { background: #fff; }
+.ent-visor > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; min-width: 0; }
+.ent-visor img { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; display: block; }
+.ent-visor b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ent-visor button, .ent-visor a { font: 600 15px Archivo, sans-serif; min-height: 44px; padding: 0 14px; background: none; border: 0; color: #000; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
+.ent-visor a { background: #2433ff; color: #fff; }
+.ent :focus-visible, .ent-visor :focus-visible { outline: 2px solid #2433ff; outline-offset: 2px; }
+@media (max-width: 600px) { .ent .bot { width: 100%; justify-content: center; } .ent .fotos { gap: 5px; } }
+
+.idioma.suelto { position: absolute; z-index: 2; top: 12px; right: clamp(16px, 4vw, 56px); min-height: 44px; padding: 0; background: none; border: 0; color: #000; font: 500 16px Archivo, sans-serif; cursor: pointer; } .idioma.suelto span:last-child { display: none; } .idioma:focus-visible { outline: 2px solid #2433ff; outline-offset: 2px; } @media print { .idioma { display: none; } }

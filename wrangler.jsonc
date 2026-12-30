@@ -1,0 +1,18 @@
+{
+  // Sitio, panel y entregas de Mariana Photographer en un solo proyecto de Cloudflare.
+  // La base de datos (D1) y el almacén de archivos (R2) se crean solos la primera vez que se publica.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mariana-photographer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./publico/",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*", "/e/*", "/r/*", "/c/*", "/calendario/*", "/datos.js", "/legales.js"]
+  },
+  "d1_databases": [{ "binding": "DB" }],
+  "r2_buckets": [{ "binding": "ARCHIVOS" }],
+  // cada 15 minutos revisa si hay recordatorios que enviar a tu teléfono
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}

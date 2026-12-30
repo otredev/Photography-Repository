@@ -1,0 +1,70 @@
+CÓMO SUBIR TU SITIO Y TU PANEL A CLOUDFLARE
+===========================================
+Se hace una sola vez, desde una computadora. Después todo se maneja desde el teléfono.
+
+
+ANTES DE EMPEZAR
+1. Crea una cuenta gratis en https://dash.cloudflare.com
+2. En el menú entra a "Storage & databases", luego "R2" y "Overview", y completa la activación.
+   Es el almacén de tus fotos. Es posible que te pida una tarjeta. Los primeros 10 GB no se cobran;
+   si guardas más, cobra por el espacio extra.
+3. Instala Node.js desde https://nodejs.org (la versión que dice LTS).
+
+
+SUBIRLO
+1. Descomprime esta carpeta en un lugar donde se quede, por ejemplo Documentos.
+2. Abre la terminal DENTRO de la carpeta:
+   - Windows: abre la carpeta, escribe  cmd  en la barra de la dirección y presiona Enter.
+   - Mac: clic derecho sobre la carpeta, "Servicios", "Nueva terminal en la carpeta".
+3. Escribe estos comandos, uno por uno, y espera a que termine cada uno:
+
+      npm install
+      npx wrangler login        (se abre el navegador: acepta)
+      npm run deploy            (si pregunta algo, acepta la opción que viene marcada)
+      npm run password          (escribe la contraseña de tu panel y presiona Enter)
+
+   Mientras escribes la contraseña puede que no se vea o salgan asteriscos. Es normal.
+   Usa una larga, de 14 letras o más, que no uses en otro lugar.
+
+Al terminar "npm run deploy" aparece la dirección de tu sitio, parecida a:
+
+      https://mariana-photographer.TU-CUENTA.workers.dev            tu sitio
+      https://mariana-photographer.TU-CUENTA.workers.dev/admin      tu panel
+
+En el teléfono abre la dirección del panel y usa "Agregar a la pantalla de inicio" para tenerlo como una app.
+
+
+SI YA LO HABÍAS SUBIDO ANTES
+Descomprime esta carpeta nueva, abre la terminal dentro y repite  npm install ,  npx wrangler login  y
+npm run deploy. No necesitas crear la contraseña otra vez. Tus reservas, clientes, fotos y textos se conservan.
+
+
+PRIMEROS PASOS EN EL PANEL
+1. Sitio > Fotos: sube tus fotos.
+2. Sitio > Portada: elige cuáles van en el recorrido, cuál es la principal y cambia tus datos de contacto.
+   Al final quita "Mostrar el aviso de contenido de muestra".
+3. Sitio > Colecciones: cambia las de ejemplo por las tuyas.
+4. Ajustes: elige tu moneda, tus tipos de sesión y revisa que la zona horaria sea la tuya.
+5. Cotizaciones > Paquetes: crea tus paquetes. Los que marques se ven en tu página de reservar.
+6. Reservas > En línea: elige tus días, tu horario y las fechas que quieres bloquear.
+   Para dejar de recibir reservas desde el sitio, apaga la primera casilla.
+7. Mensajes > Plantillas: cambia los textos a tu manera.
+8. Recordatorios: enciende los avisos en tu teléfono y toca "Enviar una prueba".
+   En iPhone primero agrega el panel a la pantalla de inicio y ábrelo desde ahí.
+9. Sitio > Inglés: traduce tus textos. Lo que dejes vacío se ve en español.
+   Para compartir el sitio directamente en inglés agrega  ?lang=en  al final de la dirección.
+10. Clientes: anota quién te dio permiso para publicar sus fotos. Al subir fotos eliges quién aparece;
+   si esa persona no dio permiso, el panel no te deja usarlas en el sitio. Las entregas privadas no cambian.
+11. Sitio > Legales: completa los datos entre corchetes, pide a un abogado que revise los textos y publícalos.
+
+
+USAR TU PROPIO DOMINIO
+En Cloudflare: Workers & Pages > mariana-photographer > Settings > Domains & Routes > Add > Custom domain.
+El dominio debe estar en tu cuenta de Cloudflare.
+
+
+SI ALGO PASA
+- "Falta crear la contraseña": repite  npm run password
+- Olvidaste la contraseña: repite  npm run password  y escribe una nueva. Cierra la sesión en todos los aparatos.
+- No borres esta carpeta: sirve para subir cambios de diseño. Tus reservas y fotos no están aquí, están en Cloudflare.
+- Haz una copia de vez en cuando en Ajustes > Copia de seguridad. No incluye las fotos, así que guarda siempre tus originales.
