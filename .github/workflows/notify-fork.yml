@@ -1,0 +1,52 @@
+# Va en el REPO PRINCIPAL: .github/workflows/notify-fork.yml
+# Con cada push avisa al intermediario (Cloudflare Worker), que envía el repository_dispatch al fork.
+#
+# Settings > Secrets and variables > Actions
+#   Variable RELAY_URL     dirección del Worker, por ejemplo https://github-relay.TU-CUENTA.workers.dev
+#   Secreto  RELAY_SECRET  la misma clave larga que guardaste en el Worker
+name: Notify fork
+
+on:
+  push:
+    branches: ['**'] # todas las ramas; pon [main] si solo quieres sincronizar la principal
+
+permissions: {} # no necesita ningún permiso sobre este repositorio
+
+concurrency:
+  group: notify-fork-${{ github.ref }}
+  cancel-in-progress: true # si llegan varios push seguidos, basta con avisar del último
+
+jobs:
+  notify:
+    # No corre en el fork, ni cuando se borra una rama, ni antes de configurar RELAY_URL
+    if: ${{ !github.event.repository.fork && !github.event.deleted && vars.RELAY_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send signed notification
+        env: # los datos pasan por variables, nunca escritos dentro del script
+          RELAY_URL: ${{ vars.RELAY_URL }}
+          RELAY_SECRET: ${{ secrets.RELAY_SECRET }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RELAY_SECRET" ]; then
+            echo "::error::Falta el secreto RELAY_SECRET"
+            exit 1
+          fi
+
+          body=$(jq -cn --arg repository "$REPOSITORY" --arg branch "$BRANCH" --arg sha "$SHA" \
+            '{repository: $repository, branch: $branch, sha: $sha}')
+          timestamp=$(date +%s)
+          signature=$(printf '%s.%s' "$timestamp" "$body" \
+            | openssl dgst -sha256 -hmac "$RELAY_SECRET" | sed 's/^.* //')
+
+          curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 5 --retry-all-errors --max-time 30 \
+            --request POST "${RELAY_URL%/}/dispatch" \
+            --header 'Content-Type: application/json' \
+            --header "X-Relay-Timestamp: $timestamp" \
+            --header "X-Relay-Signature: sha256=$signature" \
+            --data "$body"
