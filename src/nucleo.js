@@ -195,11 +195,13 @@ export function libres(a, reservas, hoy, horas = 2) {
   return out;
 }
 const HORAS_SIN_PAQUETE = 2;
+// lo que el cliente puede pedir: los servicios de la portada; sin servicios, los tipos de Ajustes
+const sesiones = (p, n) => { const s = [...new Set(((p && p.servicios) || []).map((x) => x.titulo))]; return s.length ? [...s, 'Otra cosa'].filter((x, i, l) => l.indexOf(x) === i) : n.tipos; };
 export async function datosReserva(almacen, hoy, paqueteId) {
   const r = await almacen.todo(['ajuste', 'paquete', 'reserva', 'legal']), aj = (i) => (r.find((x) => x[0] === 'ajuste' && x[1] === i) || [])[2], a = aj('agenda'), n = aj('negocio'), p = aj('portada');
   if (!a || !a.activa) return { activa: false, estudio: n.nombre };
   const pk = r.filter((x) => x[0] === 'paquete' && x[2].publico).sort((x, y) => x[2].orden - y[2].orden), sel = pk.find((x) => x[1] === paqueteId);
-  const lg = legales(r), res = { activa: true, legales: lg, privacidad: lg.find((x) => x.id === 'privacidad') || null, estudio: n.nombre, moneda: n.moneda, nota: a.nota, hoy, whatsapp: p && !p.muestra ? p.contacto.whatsapp : '', tipos: n.tipos, paquetes: pk.map(([, id, x]) => ({ id, nombre: x.nombre, horas: x.horas, incluye: x.incluye, precio: x.verPrecio ? x.precio : null })), libres: libres(a, r.filter((x) => x[0] === 'reserva').map((x) => ({ id: x[1], ...x[2] })), hoy, sel ? sel[2].horas : HORAS_SIN_PAQUETE) };
+  const lg = legales(r), res = { activa: true, legales: lg, privacidad: lg.find((x) => x.id === 'privacidad') || null, estudio: n.nombre, moneda: n.moneda, nota: a.nota, hoy, whatsapp: p && !p.muestra ? p.contacto.whatsapp : '', tipos: sesiones(p, n), paquetes: pk.map(([, id, x]) => ({ id, nombre: x.nombre, horas: x.horas, incluye: x.incluye, precio: x.verPrecio ? x.precio : null })), libres: libres(a, r.filter((x) => x[0] === 'reserva').map((x) => ({ id: x[1], ...x[2] })), hoy, sel ? sel[2].horas : HORAS_SIN_PAQUETE) };
   return { ...res, ingles: traducciones(aj('ingles'), [res.nota, res.tipos, res.paquetes]) };
 }
 export async function solicitar(c, { almacen, azar, hoy }) {
