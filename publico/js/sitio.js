@@ -120,7 +120,8 @@
     const y = scrollY, top = (e) => e.getBoundingClientRect().top + y;
     caja = { v: top(viaje), vh: viaje.offsetHeight, m: top(muro), mh: muro.offsetHeight, c: top(contacto), ch: contacto.offsetHeight, s: top(servicios), sh: servicios.offsetHeight };
     // espacio libre entre el título y los datos de contacto: ahí tiene que caber la cámara en el teléfono
-    const eR = $('.contacto .escena').getBoundingClientRect().top; caja.hueco = [toca.offsetTop + toca.offsetHeight, datos.getBoundingClientRect().top - eR];
+    // En el teléfono la barra del navegador aparece y desaparece: el lienzo mide la pantalla sin barra (caja.lz) y el contacto, la pantalla con barra (caja.esc).
+    const eC = $('.contacto .escena'), eR = eC.getBoundingClientRect().top; caja.lz = $('#camara').clientHeight || H; caja.esc = eC.offsetHeight; caja.hueco = [toca.offsetTop + toca.offsetHeight, datos.getBoundingClientRect().top - eR];
     if (cam) cam.medir();
     if (peli) peli.medir();
     caja.f = top($('footer'));
@@ -347,7 +348,7 @@
 
   /* ---------- Contacto ---------- */
   function pintarContacto(p) {
-    const e = suave(tramo(p, 0.0, 0.72)), estrecho = angosta();
+    const e = suave(tramo(p, 0.0, 0.72)), estrecho = W <= 760 ? 1 : angosta(); // en el teléfono manda solo el hueco libre
     toca.style.transform = 'translate3d(calc(' + (1 - suave(tramo(p, 0.1, 0.6))) * 100 + '% + ' + (-raton.sx * W * 0.014).toFixed(1) + 'px),' + (-raton.sy * H * 0.016).toFixed(1) + 'px,0)';
     iluminar(toca);
     datos.style.opacity = tramo(p, 0.5, 0.62); datos.style.visibility = p > 0.5 ? '' : 'hidden';
@@ -356,7 +357,7 @@
     // la cámara vuelve: sube girando desde abajo y termina de espaldas, con la pantalla encendida
     const clic = Math.max(0, 1 - Math.abs(ahora - tiro - 90) / 130), medio = fotos3d.medio, quieto = calma.matches ? 0 : 1;
     // en pantallas angostas la cámara se encoge y se centra en el hueco, para no tapar nunca el texto
-    const u = 19.947 / H, [ha, hb] = caja.hueco, kAncho = 0.52 * clamp(medio / 14.5, 0.86, 1.12), kHueco = Math.max(0.16, (hb - ha - 38) * u / (17.14 * 0.82)), kAng = Math.min(kAncho, kHueco), yAng = (H / 2 - (ha + hb) / 2) * u + 17.14 * kAng * 0.15;
+    const u = 19.947 / caja.lz, [ha, hb] = caja.hueco, kAncho = 0.52 * clamp(medio / 14.5, 0.86, 1.12), kHueco = Math.max(0.16, (hb - ha - 38) * u / (17.14 * 0.7)), kAng = Math.min(kAncho, kHueco), yAng = (caja.lz / 2 - (ha + hb) / 2) * u + 17.14 * kAng * 0.15;
     const kf = mix(0.80 * clamp(medio / 14.5, 0.86, 1.12), kAng, estrecho), s = sale(tramo(p, 0.02, 0.7));
     cam.mirar(raton.sx * 2.2, -raton.sy * 1.4);
     cam.estado({
@@ -396,7 +397,7 @@
     else if (enCont) pintarContacto(clamp((suavY - caja.c + H * 0.3) / (caja.ch - H * 0.7)));
     lienzo.style.visibility = enViaje || enCont ? '' : 'hidden';
     // la cámara se va con la página al terminar la sección de contacto
-    lienzo.style.transform = enCont && !enViaje ? 'translate3d(0,' + Math.min(0, caja.c + caja.ch - H - y) + 'px,0)' : '';
+    lienzo.style.transform = enCont && !enViaje ? 'translate3d(0,' + Math.min(0, caja.c + caja.ch - caja.esc - y) + 'px,0)' : '';
 
     if (y > caja.m - H * 2 && y < caja.m + caja.mh) pintarMuro(clamp((suavY - caja.m) / (caja.mh - H)), dt);
 
