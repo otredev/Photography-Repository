@@ -15,33 +15,46 @@
     I.suma(d.ingles); const hayP = d.paquetes.length > 0; if (hayP) { sel.paquete = d.paquetes[0].id; try { d = await o.datos(sel.paquete); } catch (e) {} }
     let ini = 7; try { const L = new Intl.Locale(navigator.language); ini = (L.getWeekInfo ? L.getWeekInfo() : L.weekInfo).firstDay; } catch (e) {} ini %= 7;
     const meses = () => [...new Set(Object.keys(d.libres).map((f) => f.slice(0, 7)))]; mes = meses()[0] || d.hoy.slice(0, 7);
-    el.innerHTML = '<div class="rsv"><h1>Reserva tu fecha</h1>' + (d.nota ? '<p class="intro">' + esc(T(d.nota)) + '</p>' : '') + '<form novalidate>' +
-      '<fieldset class="etapa uno"><legend>¿Qué quieres fotografiar?</legend>' + (hayP ? '<div class="ops">' + d.paquetes.map((p, i) => '<label class="op"><input type="radio" name="paquete" value="' + esc(p.id) + '"' + (i ? '' : ' checked') + '><span><b>' + esc(T(p.nombre)) + '</b><small>' + esc(T(p.horas === 1 ? '{0} hora' : '{0} horas', p.horas)) + (p.incluye ? '\n' + esc(T(p.incluye)) : '') + '</small></span><em>' + (p.precio ? esc(dinero(p.precio, d.moneda)) : '') + '</em></label>').join('') + '<label class="op"><input type="radio" name="paquete" value=""><span><b>Otra cosa</b><small>Cuéntame tu idea y te preparo una propuesta.</small></span><em></em></label></div>' : '<label class="cam"><span>Tipo de sesión</span><select name="tipo">' + d.tipos.map((t) => '<option value="' + esc(t) + '">' + esc(T(t)) + '</option>').join('') + '</select></label>') + '</fieldset>' +
-      '<section class="etapa"><h2>Elige el día y la hora</h2><div data-cal></div></section>' +
-      '<section class="etapa"><h2>Tus datos</h2><label class="cam"><span>Nombre</span><input name="nombre" autocomplete="name" maxlength="120" required></label><label class="cam"><span>WhatsApp o teléfono</span><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label><label class="cam"><span>Correo (opcional)</span><input name="correo" type="email" autocomplete="email" maxlength="160"></label><label class="cam"><span>Lugar (si ya lo sabes)</span><input name="lugar" maxlength="200"></label><label class="cam"><span>Cuéntame un poco más</span><textarea name="mensaje" rows="4" maxlength="1500"></textarea></label><label class="trampa" aria-hidden="true">Sitio<input name="sitio" tabindex="-1" autocomplete="off"></label>' +
-      '<p class="resumen" data-res></p><p class="mal" role="alert" hidden></p><button class="enviar">Pedir esta fecha</button><p class="chico">Todavía no pagas nada. Uso tus datos solo para responderte.</p>' + (d.privacidad && o.legal ? '<p class="chico"><a href="' + esc(o.legal + '#' + d.privacidad.id) + '">' + esc(I.en && d.privacidad.tituloEn ? d.privacidad.tituloEn : d.privacidad.titulo) + '</a></p>' : '') + '</section></form></div>';
-    const f = el.querySelector('form'), cal = el.querySelector('[data-cal]'), mal = el.querySelector('.mal'), res = el.querySelector('[data-res]');
-    const falla = (t, c) => { mal.textContent = T(t); mal.hidden = !t; if (t && c) { c.focus(); c.scrollIntoView({ block: 'center' }); } };
+    const op = (nom, val, on, tit, det, pre) => '<label class="op"><input type="radio" name="' + nom + '" value="' + esc(val) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(T(tit)) + '</b>' + (det ? '<small>' + det + '</small>' : '') + '</span>' + (pre ? '<em>' + esc(pre) + '</em>' : '') + '</label>';
+    const ops = hayP ? d.paquetes.map((p, i) => op('paquete', p.id, !i, p.nombre, esc(T(p.horas === 1 ? '{0} hora' : '{0} horas', p.horas)) + (p.incluye ? '<span class="inc">' + esc(T(p.incluye)) + '</span>' : ''), p.precio ? dinero(p.precio, d.moneda) : '')).join('') + op('paquete', '', false, 'Otra cosa', 'Cuéntame tu idea y te preparo una propuesta.') : d.tipos.map((t, i) => op('tipo', t, !i, t)).join('');
+    const PASOS = ['Sesión', 'Día', 'Hora', 'Tus datos'], paso = (i, c) => '<section class="etapa e' + (i + 1) + '" aria-labelledby="rsv-' + i + '"><h2 id="rsv-' + i + '" tabindex="-1"><span class="num">' + (i + 1) + '</span><span>' + PASOS[i] + '</span></h2>' + c + '</section>';
+    const cam = (nom, tit, at) => '<label class="cam c-' + nom + '"><span>' + tit + '</span><input name="' + nom + '" ' + at + '></label>';
+    // En pantallas anchas se ven las cuatro columnas a la vez; en el teléfono, un paso por pantalla (data-paso).
+    el.innerHTML = '<div class="rsv pide"><div class="cab"><h1>Reserva tu fecha</h1>' + (d.nota ? '<p class="intro">' + esc(T(d.nota)) + '</p>' : '') + '</div><div class="avance"><button type="button" data-atras>' + flecha('m14.500 5-7 7 7 7') + '<span>Atrás</span></button><p data-num aria-live="polite"></p></div><form novalidate data-paso="1">' +
+      paso(0, '<div class="ops" role="radiogroup" aria-labelledby="rsv-0">' + ops + '</div>') + paso(1, '<div data-cal></div>') + paso(2, '<div data-horas></div>') +
+      paso(3, '<div class="campos">' + cam('nombre', 'Nombre', 'autocomplete="name" maxlength="120" required') + cam('telefono', 'WhatsApp o teléfono', 'type="tel" autocomplete="tel" maxlength="40"') + cam('correo', 'Correo (opcional)', 'type="email" autocomplete="email" maxlength="160"') + cam('lugar', 'Lugar (opcional)', 'maxlength="200"') + '<label class="cam c-mensaje"><span>Cuéntame un poco más (opcional)</span><textarea name="mensaje" rows="2" maxlength="1500"></textarea></label></div><label class="trampa" aria-hidden="true">Sitio<input name="sitio" tabindex="-1" autocomplete="off"></label>' +
+      '<p class="resumen" data-res aria-live="polite"></p><p class="mal" role="alert" hidden></p><button class="enviar">Pedir esta fecha</button><p class="chico">Todavía no pagas nada. Uso tus datos solo para responderte.' + (d.privacidad && o.legal ? ' <a href="' + esc(o.legal + '#' + d.privacidad.id) + '">' + esc(I.en && d.privacidad.tituloEn ? d.privacidad.tituloEn : d.privacidad.titulo) + '</a>' : '') + '</p>') +
+      '<button type="button" class="enviar sigue" data-sigue>Continuar</button></form></div>';
+    const f = el.querySelector('form'), cal = el.querySelector('[data-cal]'), mal = el.querySelector('.mal'), res = el.querySelector('[data-res]'), hrs = el.querySelector('[data-horas]'), sig = el.querySelector('[data-sigue]');
+    const enPasos = () => getComputedStyle(sig.parentElement).display === 'block';
+    // cambia de paso en el teléfono y lleva ahí el foco; en pantallas anchas no se nota
+    function va(n, foco) { f.dataset.paso = n; marca(); if (foco && enPasos()) { el.querySelector('#rsv-' + (n - 1)).focus({ preventScroll: true }); scrollTo(0, 0); } }
+    function marca() { const n = +f.dataset.paso; el.querySelector('[data-num]').textContent = T('Paso {0} de {1}', n, 4); el.querySelector('[data-atras]').style.visibility = n > 1 ? '' : 'hidden'; sig.hidden = n === 4 || (n === 2 && !sel.fecha) || (n === 3 && !sel.hora); }
+    el.querySelector('[data-atras]').onclick = () => va(Math.max(1, f.dataset.paso - 1), true); sig.onclick = () => va(+f.dataset.paso + 1, true);
+    const falla = (t, c) => { const v = el.querySelector('[data-choque]'); if (v) v.remove(); mal.textContent = T(t); mal.hidden = !t; if (t && c) { c.focus(); c.scrollIntoView({ block: 'center' }); } };
     function pinta() {
       const ms = meses(), [y, m] = mes.split('-').map(Number), uno = new Date(y, m - 1, 1, 12), n = new Date(y, m, 0).getDate(), salto = (uno.getDay() - ini + 7) % 7;
       const sem = Array.from({ length: 7 }, (_, i) => '<span>' + new Date(2023, 0, 1 + ini + i).toLocaleDateString(I.loc, { weekday: 'short' }).replace('.', '') + '</span>').join('');
       let c = ''; for (let i = 1; i <= n; i++) { const k = mes + '-' + String(i).padStart(2, '0'); c += d.libres[k] ? '<button type="button" data-f="' + k + '" aria-pressed="' + (sel.fecha === k) + '" aria-label="' + dia(k) + '">' + i + '</button>' : '<i aria-hidden="true">' + i + '</i>'; }
       cal.innerHTML = '<div class="mes"><button type="button" data-m="-1" aria-label="Mes anterior"' + (ms.some((x) => x < mes) ? '' : ' disabled') + '>' + flecha('m14.500 5-7 7 7 7') + '</button><span aria-live="polite">' + may(uno.toLocaleDateString(I.loc, { month: 'long', year: 'numeric' })) + '</span><button type="button" data-m="1" aria-label="Mes siguiente"' + (ms.some((x) => x > mes) ? '' : ' disabled') + '>' + flecha('m9.500 5 7 7-7 7') + '</button></div><div class="dias">' + sem + '<div style="grid-column:span ' + Math.max(1, salto) + ';' + (salto ? '' : 'display:none') + '"></div>' + c + '</div>' +
-        (!ms.length ? '<p class="chico">No quedan fechas libres. Escríbeme y buscamos una.</p>' : sel.fecha ? '<p class="dia-e">' + may(dia(sel.fecha)) + '</p><div class="horas">' + d.libres[sel.fecha].map((h) => '<button type="button" data-hora="' + h + '" aria-pressed="' + (sel.hora === h) + '">' + hora(h) + '</button>').join('') + '</div>' : '<p class="chico" style="margin-top:12px">Los días en azul están libres.</p>');
-      res.textContent = sel.fecha && sel.hora ? may(dia(sel.fecha)) + ', ' + hora(sel.hora) : '';
+        (!ms.length ? '<p class="chico">No quedan fechas libres. Escríbeme y buscamos una.</p>' : '<p class="chico">Los días en azul están libres.</p>');
+      hrs.innerHTML = sel.fecha ? '<p class="dia-e">' + may(dia(sel.fecha)) + '</p><div class="horas">' + d.libres[sel.fecha].map((h) => '<button type="button" data-hora="' + h + '" aria-pressed="' + (sel.hora === h) + '">' + hora(h) + '</button>').join('') + '</div>' : '<p class="chico">Primero elige un día.</p>';
+      const que = f.querySelector('.op input:checked + span b'); res.classList.toggle('falta', !(sel.fecha && sel.hora));
+      res.innerHTML = sel.fecha && sel.hora ? '<b>' + (que ? que.innerHTML : '') + '</b><span>' + esc(may(dia(sel.fecha)) + ', ' + hora(sel.hora)) + '</span>' : '<span>' + (sel.fecha ? 'Falta elegir la hora.' : 'Falta elegir el día y la hora.') + '</span>'; marca();
     }
     async function refresca() { cal.classList.add('cargando'); const q = sel.paquete; try { const n = await o.datos(q); if (q !== sel.paquete) return; d = n; } catch (e) { falla('No se pudieron cargar las fechas. Revisa tu internet.'); } if (!d.libres[sel.fecha]) sel.fecha = sel.hora = ''; else if (!d.libres[sel.fecha].includes(sel.hora)) sel.hora = ''; if (!meses().includes(mes)) mes = meses()[0] || mes; cal.classList.remove('cargando'); pinta(); }
-    cal.addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return; falla('');
+    f.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-m],[data-f],[data-hora]'); if (!b) return; falla('');
       if (b.dataset.m) { const [y, m] = mes.split('-').map(Number), x = new Date(y, m - 1 + +b.dataset.m, 1, 12); mes = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'); }
       if (b.dataset.f) { sel.fecha = b.dataset.f; sel.hora = d.libres[sel.fecha].length === 1 ? d.libres[sel.fecha][0] : d.libres[sel.fecha].includes(sel.hora) ? sel.hora : ''; } if (b.dataset.hora) sel.hora = b.dataset.hora;
-      const k = b.dataset.f ? '[data-f="' + b.dataset.f + '"]' : b.dataset.hora ? '[data-hora="' + b.dataset.hora + '"]' : '[data-m="' + b.dataset.m + '"]'; pinta(); const x = cal.querySelector(k); if (x) x.focus({ preventScroll: true });
+      const k = b.dataset.f ? '[data-f="' + b.dataset.f + '"]' : b.dataset.hora ? '[data-hora="' + b.dataset.hora + '"]' : '[data-m="' + b.dataset.m + '"]'; pinta(); const x = f.querySelector(k); if (x) x.focus({ preventScroll: true });
+      if (b.dataset.f) va(3, true); if (b.dataset.hora) va(4, true);
     });
-    f.addEventListener('change', (e) => { if (e.target.name === 'paquete') { sel.paquete = e.target.value; refresca(); } });
+    f.addEventListener('change', (e) => { if (e.target.name === 'paquete') { sel.paquete = e.target.value; refresca(); } if (e.target.name === 'tipo') pinta(); });
     f.addEventListener('input', () => falla(''));
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); falla(''); const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : '');
-      if (!sel.fecha) { cal.scrollIntoView({ block: 'center' }); return falla('Elige un día en el calendario.'); } if (!sel.hora) { cal.scrollIntoView({ block: 'center' }); return falla('Elige una hora.'); }
+      if (!sel.fecha) { if (enPasos()) va(2, true); return falla('Elige un día en el calendario.'); } if (!sel.hora) { if (enPasos()) va(3, true); return falla('Elige una hora.'); }
       if (!v('nombre')) return falla('Escribe tu nombre.', f.elements.nombre); if (v('telefono').replace(/\D/g, '').length < 7 && !v('correo')) return falla('Escribe un teléfono o un correo para poder responderte.', f.elements.telefono);
       const b = f.querySelector('.enviar'); b.disabled = true; b.textContent = 'Enviando…';
       try {
@@ -49,7 +62,7 @@
         const c = [dia(sel.fecha), hora(sel.hora)];
         el.innerHTML = '<div class="rsv"><div class="listo"><h1 tabindex="-1">Recibí tu solicitud</h1><p>' + esc(T('{0}, aparté tu lugar para el {1} a las {2}.', v('nombre').split(' ')[0], ...c)).replace(/\.\.$/, '.') + '</p><p>Te escribo pronto para confirmarlo.</p>' + (d.whatsapp ? '<a class="enviar" target="_blank" rel="noopener" href="' + esc(wa(d.whatsapp, T('Hola, soy {0}. Acabo de pedir el {1} a las {2} desde tu página', v('nombre'), ...c))) + '">Escribirme por WhatsApp</a>' : '') + '</div></div>';
         const h = el.querySelector('h1'); h.focus({ preventScroll: true }); el.scrollIntoView();
-      } catch (x) { falla(x.message); b.disabled = false; b.textContent = 'Pedir esta fecha'; if (x.estado === 409) refresca(); }
+      } catch (x) { falla(x.message); b.disabled = false; b.textContent = 'Pedir esta fecha'; if (x.estado === 409) { await refresca(); falla(x.message); if (!sel.hora && enPasos()) { va(sel.fecha ? 3 : 2, true); el.querySelector('.e' + f.dataset.paso + ' h2').insertAdjacentHTML('afterend', '<p class="mal" role="alert" data-choque>' + esc(T(x.message)) + '</p>'); } } }
     });
     pinta();
   }

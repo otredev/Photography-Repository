@@ -6,6 +6,6 @@ self.addEventListener('push', (e) => {
   e.waitUntil(self.registration.showNotification(d.titulo || 'Tienes un aviso', { body: d.texto || '', icon: '/icono-192.png', badge: '/insignia.png', tag: d.marca || 'aviso', data: { ir: d.ir || 'inicio' } }));
 });
 self.addEventListener('notificationclick', (e) => {
-  e.notification.close(); const u = new URL('/admin#' + e.notification.data.ir, self.location.origin).href;
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => { const c = l.find((x) => new URL(x.url).pathname.startsWith('/admin')); return c ? c.focus().then((x) => { x.postMessage({ ir: e.notification.data.ir }); }) : self.clients.openWindow(u); }));
+  e.notification.close(); const u = new URL('/apanel#' + e.notification.data.ir, self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => { const c = l.find((x) => new URL(x.url).pathname.startsWith('/apanel')); return c ? c.focus().then((x) => { x.postMessage({ ir: e.notification.data.ir }); }) : self.clients.openWindow(u); }));
 });

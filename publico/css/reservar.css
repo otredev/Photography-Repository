@@ -3,20 +3,17 @@
 .rsv * { box-sizing: border-box; min-width: 0; } .rsv p, .rsv h1, .rsv h2, .rsv fieldset, .rsv legend { margin: 0; padding: 0; border: 0; }
 .rsv h1 { font-weight: 500; font-stretch: 100%; font-size: clamp(38px, 6vw, 84px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
 .rsv .intro { max-width: 46ch; margin-top: 18px; color: #55585e; }
-.rsv form { margin-top: clamp(40px, 7vh, 76px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(44px, 7vh, 72px) clamp(32px, 6vw, 110px); max-width: 1240px; align-items: start; }
-.rsv .etapa { min-width: 0; } .rsv .etapa.uno { grid-column: 1 / -1; } .rsv legend, .rsv h2 { display: block; font-size: 24px; font-weight: 600; font-stretch: 108%; letter-spacing: -.02em; margin-bottom: 14px; }
-.rsv .ops { border-top: 1px solid #101113; } .rsv .op { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 16px 0; border-bottom: 1px solid #dededc; cursor: pointer; } .rsv .op input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; min-height: 0; border: 1.500px solid #101113; border-radius: 50%; margin: 2px 0 0; padding: 0; background: #fff; } .rsv .op input:checked { border: 7px solid #2433ff; } .rsv .op b { font-weight: 600; } .rsv .op small { display: block; color: #55585e; font-size: 15px; white-space: pre-line; margin-top: 2px; } .rsv .op em { font-style: normal; font-weight: 600; text-align: right; }
 .rsv .mes { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 600; } .rsv .mes button { width: 48px; height: 48px; display: grid; place-items: center; background: none; border: 0; padding: 0; color: #101113; cursor: pointer; } .rsv .mes button:disabled { opacity: .2; cursor: default; }
-.rsv .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; } .rsv .dias span { color: #66696f; font-size: 13px; padding: 4px 0; } .rsv .dias button, .rsv .dias i { font: 500 17px Archivo, sans-serif; font-style: normal; aspect-ratio: 1; max-height: 58px; width: 100%; display: grid; place-items: center; border: 0; padding: 0; color: #101113; background: #eef0ff; } .rsv .dias i { background: none; color: #a9abb0; font-weight: 400; } .rsv .dias button { cursor: pointer; } .rsv .dias button:hover { background: #cfd4ff; } .rsv .dias button[aria-pressed=true] { background: #2433ff; color: #fff; }
+.rsv .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; } .rsv .dias span { color: #66696f; font-size: 13px; padding: 4px 0; } .rsv .dias button, .rsv .dias i { font: 500 17px Archivo, sans-serif; font-style: normal; aspect-ratio: 1; max-height: 58px; width: 100%; display: grid; place-items: center; border: 0; padding: 0; color: #101113; background: #eef0ff; } .rsv .dias i { background: none; color: #a9abb0; font-weight: 400; } .rsv .dias button { cursor: pointer; } @media (hover: hover) { .rsv .dias button:hover { background: #cfd4ff; } .rsv .horas button:hover { background: #eef0ff; } } .rsv .dias button[aria-pressed=true] { background: #2433ff; color: #fff; }
 .rsv .cargando { opacity: .35; pointer-events: none; }
-.rsv .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 10px; } .rsv .horas button { min-height: 48px; border: 1px solid #101113; background: #fff; color: #101113; font: 500 16px Archivo, sans-serif; cursor: pointer; } .rsv .horas button:hover { background: #eef0ff; } .rsv .horas button[aria-pressed=true] { background: #2433ff; border-color: #2433ff; color: #fff; }
-.rsv .chico { color: #55585e; font-size: 15px; } .rsv .dia-e { margin-top: 24px; font-weight: 600; }
+.rsv .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 10px; } .rsv .horas button { min-height: 48px; border: 1px solid #101113; background: #fff; color: #101113; font: 500 16px Archivo, sans-serif; cursor: pointer; } .rsv .horas button[aria-pressed=true] { background: #2433ff; border-color: #2433ff; color: #fff; }
+.rsv .chico { color: #55585e; font-size: 15px; } .rsv .dia-e { font-weight: 600; }
 .rsv .cam { display: block; margin-bottom: 16px; } .rsv .cam > span { display: block; font-size: 15px; font-weight: 550; margin-bottom: 6px; }
 .rsv .cam input, .rsv .cam textarea, .rsv .cam select { width: 100%; min-height: 52px; padding: 0 14px; font: 400 17px Archivo, sans-serif; color: #101113; background: #fff; border: 1px solid #83868c; border-radius: 0; appearance: none; -webkit-appearance: none; } .rsv .cam textarea { padding: 13px 14px; display: block; resize: vertical; line-height: 1.45; }
 .rsv .cam select { padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
 .rsv input, .rsv textarea { -webkit-user-select: text; user-select: text; }
 .rsv .trampa { position: absolute; left: -9999px; }
-.rsv .resumen { font-weight: 600; margin: 22px 0 12px; } .rsv .mal { color: #b3121d; margin: 0 0 12px; font-weight: 500; }
+.rsv .mal { color: #b3121d; margin: 0 0 12px; font-weight: 500; }
 .rsv .enviar { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; padding: 0 22px; background: #2433ff; color: #fff; border: 0; font: 600 19px Archivo, sans-serif; font-stretch: 112%; letter-spacing: -.01em; cursor: pointer; text-decoration: none; } .rsv .enviar:hover { background: #101113; } .rsv .enviar:disabled { opacity: .5; }
 .rsv .enviar.claro { background: #fff; color: #101113; border: 1px solid #101113; } .rsv .enviar + .chico { margin-top: 12px; }
 .rsv :focus-visible { outline: 2px solid #2433ff; outline-offset: 3px; }
@@ -24,7 +21,40 @@
 /* cotización */
 .cot { max-width: 860px; } .cot .marca { font-weight: 600; margin-bottom: clamp(36px, 8vh, 90px); } .cot table { width: 100%; border-collapse: collapse; margin-top: 44px; } .cot td, .cot th { text-align: left; padding: 16px 0; border-bottom: 1px solid #dededc; vertical-align: top; font-weight: 400; } .cot th:last-child, .cot td:last-child { text-align: right; padding-left: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; } .cot tbody b { font-weight: 600; } .cot tbody small { display: block; color: #55585e; font-size: 15px; white-space: pre-line; margin-top: 4px; } .cot thead th { border-color: #101113; font-size: 14px; color: #55585e; padding: 0 0 8px; } .cot .tot th, .cot .tot td { font-size: 26px; font-weight: 600; letter-spacing: -.02em; border-color: #101113; } .cot .nota-cot { white-space: pre-line; margin: 28px 0 0; max-width: 60ch; } .cot .resp { margin-top: 40px; display: grid; gap: 12px; max-width: 440px; } .cot .estado { background: #eef0ff; padding: 16px 18px; font-weight: 600; margin-top: 32px; }
 .cot .plano { background: none; border: 0; padding: 0; min-height: 44px; font: 500 16px Archivo, sans-serif; color: #101113; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
-@media (max-width: 860px) { .rsv form { grid-template-columns: minmax(0, 1fr); } }
 @media print { .cot .resp, .cot .plano { display: none; } .rsv { padding: 0; } }
 
 .rsv .chico a { color: inherit; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Pedir fecha ---------- */
+.rsv.pide { --celda: clamp(36px, 5.7vh, 54px); padding-top: clamp(10px, 3vh, 44px); padding-bottom: clamp(20px, 4vh, 56px); }
+.pide .cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.pide h1 { font-size: clamp(30px, 3.1vw, 54px); } .pide .intro { margin: 0; }
+.pide h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } .pide h2:focus { outline: 0; }
+.pide .num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; background: #101113; color: #fff; font-size: 15px; letter-spacing: 0; }
+.pide .op { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 9px 0; border-bottom: 1px solid #dededc; line-height: 1.4; cursor: pointer; } .pide .ops { border-top: 1px solid #dededc; }
+.pide .op input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border: 1.5px solid #101113; border-radius: 50%; margin: 2px 0 0; padding: 0; background: #fff; cursor: pointer; } .pide .op input:checked { border: 6px solid #2433ff; }
+.pide .op b { font-weight: 500; } .pide .op:has(:checked) b { font-weight: 650; } .pide .op small { display: block; color: #55585e; font-size: 14px; } .pide .op em { font-style: normal; font-weight: 600; }
+.pide .inc { display: none; } .pide .op:has(:checked) .inc { display: block; white-space: pre-line; } /* el detalle se abre en el elegido */
+.pide .mes { margin: -10px 0 2px; } .pide .mes button { width: 44px; height: 44px; }
+.pide .dias button, .pide .dias i { aspect-ratio: auto; height: var(--celda); max-height: none; } .pide [data-cal] .chico, .pide [data-horas] .dia-e { margin-bottom: 0; } .pide [data-cal] .chico { margin-top: 8px; }
+.pide .horas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .pide .horas button { min-height: 42px; padding: 0 4px; font-size: 15px; white-space: nowrap; }
+.pide .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; } .pide .c-mensaje { grid-column: 1 / -1; }
+.pide .cam { margin: 0; } .pide .cam > span { font-size: 14px; margin-bottom: 4px; line-height: 1.35; } .pide .cam input { min-height: 44px; padding: 0 12px; } .pide .cam textarea { min-height: 62px; padding: 8px 12px; }
+.pide .resumen { margin: 14px 0; padding: 10px 14px; background: #eef0ff; line-height: 1.4; } .pide .resumen b { display: block; font-weight: 650; } .pide .resumen.falta { background: #f4f4f2; color: #55585e; }
+.pide .enviar { min-height: 54px; } .pide .chico { font-size: 14px; line-height: 1.45; } .pide .enviar + .chico { margin-top: 10px; } .pide .chico a { display: inline; min-height: 0; }
+.pide .avance, .pide .sigue { display: none; }
+@media (min-width: 1160px) {
+  .pide form { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(290px, 1.25fr) minmax(176px, .68fr) minmax(330px, 1.35fr); gap: clamp(24px, 3vw, 60px); align-items: start; margin-top: clamp(16px, 3.6vh, 48px); max-width: 1840px; }
+}
+@media (max-width: 1159px) {
+  .rsv.pide { --celda: clamp(42px, 6.4vh, 54px); max-width: 620px; margin: 0 auto; padding-top: 6px; }
+  .pide form { display: block; margin-top: 4px; } .pide .avance { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; color: #55585e; font-size: 15px; }
+  .pide .avance button { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 0 0 10px; font-weight: 500; color: #101113; }
+  .pide .etapa { display: none; } .pide [data-paso="1"] .e1, .pide [data-paso="2"] .e2, .pide [data-paso="3"] .e3, .pide [data-paso="4"] .e4 { display: block; }
+  .pide h2 { font-size: 22px; } .pide .op { padding: 12px 0; } .pide .horas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pide .horas button { min-height: 48px; }
+  .pide .sigue:not([hidden]) { display: flex; margin-top: 20px; }
+}
+@media (max-width: 460px) { .pide .c-correo, .pide .c-lugar { grid-column: 1 / -1; } .pide .cam input { padding: 0 10px; } .pide .campos { gap: 10px 10px; } .pide .intro { font-size: 15px; } }
+/* pantallas bajas: menos aire, mismo tamaño de letra */
+@media (min-width: 1160px) and (max-height: 680px) { .rsv.pide { padding-top: 4px; } .pide h1 { font-size: 34px; } .pide form { margin-top: 14px; } .pide h2 { margin-bottom: 10px; } .pide .resumen { margin: 10px 0; padding: 7px 12px; } .pide .enviar { min-height: 50px; } }
+@media (max-width: 460px) and (max-height: 720px) { .pide h1 { font-size: 27px; } .pide h2 { margin-bottom: 8px; } .pide .op { padding: 9px 0; } .pide .sigue:not([hidden]) { margin-top: 14px; } .pide .resumen { margin: 10px 0; padding: 7px 12px; } .pide .c-correo, .pide .c-lugar { grid-column: auto; } .pide .enviar { min-height: 50px; } }

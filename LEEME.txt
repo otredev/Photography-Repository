@@ -29,7 +29,7 @@ SUBIRLO
 Al terminar "npm run deploy" aparece la dirección de tu sitio, parecida a:
 
       https://mariana-photographer.TU-CUENTA.workers.dev            tu sitio
-      https://mariana-photographer.TU-CUENTA.workers.dev/admin      tu panel
+      https://mariana-photographer.TU-CUENTA.workers.dev/apanel      tu panel
 
 En el teléfono abre la dirección del panel y usa "Agregar a la pantalla de inicio" para tenerlo como una app.
 

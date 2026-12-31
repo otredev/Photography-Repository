@@ -23,7 +23,7 @@ The public site is available in Spanish and English; the dashboard is in Spanish
 - Legal pages (privacy notice, terms) written and published from the dashboard
 - Private delivery links with original-quality downloads, optional password and expiry date
 
-**Dashboard** (`/admin`)
+**Dashboard** (`/apanel`)
 - Booking calendar with payments, balances and overlap warnings
 - Clients with booking, payment and message history
 - Photo release per client: photos of anyone who has not given permission cannot be used on the site
@@ -49,7 +49,7 @@ Copy `.dev.vars.example` to `.dev.vars`, set a local password in it, then start 
 npm run dev
 ```
 
-Open `http://localhost:8787` for the site and `http://localhost:8787/admin` for the dashboard. Local data stays on your computer, in `.wrangler/`.
+Open `http://localhost:8787` for the site and `http://localhost:8787/apanel` for the dashboard. Local data stays on your computer, in `.wrangler/`.
 
 ## Deploy
 
@@ -83,7 +83,7 @@ src/
 publico/
   index.html, colecciones.html, reservar.html, legal.html    Public site
   cotizacion.html, entrega.html                  Private client links
-  admin.html                                     Dashboard
+  apanel.html                                    Dashboard
   css/  js/  fonts/  img/
   js/idioma.js                                   English text and language switch
 wrangler.jsonc    Cloudflare configuration

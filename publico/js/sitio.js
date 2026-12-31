@@ -283,7 +283,7 @@
     });
   }
   abrirTelon(0);
-  if (calma.matches || scrollY > 40) telon.classList.add('fuera');
+  if (getComputedStyle(telon).visibility === 'hidden') telon.classList.add('fuera'); // tardó tanto que ya se quitó solo
 
   /* ---------- Sección 1 ---------- */
   const delante = $('.delante'), pieFoto = $('.pie-foto');
@@ -377,8 +377,9 @@
     raton.sx = mix(raton.sx > 1 || raton.sx < -1 ? 0 : raton.sx, raton.x, 0.06); raton.sy = mix(raton.sy > 1 || raton.sy < -1 ? 0 : raton.sy, raton.y, 0.06);
 
     let entradaK = 1;
+    if (calma.matches) telon.classList.add('fuera'); // sin animación: la portada aparece ya armada
     if (!telon.classList.contains('fuera')) {
-      if (!t0 && (!cam || listo || t > 6000)) t0 = t;
+      if (!t0 && (!cam || listo || t > 6000)) { t0 = t; telon.style.animation = 'none'; }
       if (!t0) entradaK = 0; else {
       const k = tramo(t, t0 + 250, t0 + 1700); abrirTelon(suave(k)); entradaK = sale(tramo(t, t0 + 350, t0 + 2300)); }
       if (t0 && t > t0 + 1700) telon.style.visibility = 'hidden';

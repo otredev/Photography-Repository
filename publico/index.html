@@ -11,6 +11,7 @@
 <link rel="icon" href="icono-192.png">
 <meta name="theme-color" content="#f3f3f2">
 <meta name="description" content="Retratos y eventos. Fotografía de Mariana.">
+<style>.telon { position: fixed; inset: 0; z-index: 50; background: #0d0e10; }</style>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/menu.css">
@@ -18,7 +19,9 @@
 <body>
 <a class="saltar" href="#fotos">Ir a las fotos</a>
 
-<div class="telon" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"></svg></div>
+<!-- Diafragma cerrado desde el primer instante: tapa la portada hasta que está lista (sitio.js lo abre) -->
+<div class="telon" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><path fill="#0d0e10" d="M0.0 -400.0L0.0 400.0L420.0 400.0L420.0 -400.0Z"/><path fill="#141517" d="M257.1 -306.4L-257.1 306.4L64.6 576.4L578.9 -36.4Z"/><path fill="#0d0e10" d="M393.9 -69.5L-393.9 69.5L-321.0 483.1L466.9 344.2Z"/><path fill="#141517" d="M346.4 200.0L-346.4 -200.0L-556.4 163.7L136.4 563.7Z"/><path fill="#0d0e10" d="M136.8 375.9L-136.8 -375.9L-531.5 -232.2L-257.9 519.5Z"/><path fill="#141517" d="M-136.8 375.9L136.8 -375.9L-257.9 -519.5L-531.5 232.2Z"/><path fill="#0d0e10" d="M-346.4 200.0L346.4 -200.0L136.4 -563.7L-556.4 -163.7Z"/><path fill="#141517" d="M-393.9 -69.5L393.9 69.5L466.9 -344.2L-321.0 -483.1Z"/><path fill="#0d0e10" d="M-257.1 -306.4L257.1 306.4L578.9 36.4L64.6 -576.4Z"/></svg></div>
+<noscript><style>.telon { display: none; }</style></noscript>
 <canvas id="pelicula" aria-hidden="true"></canvas>
 <div class="grano" aria-hidden="true"></div>
 <div class="tercios" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

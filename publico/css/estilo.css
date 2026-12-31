@@ -72,9 +72,11 @@ img { display: block; max-width: 100%; }
 #camara { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 
 /* Telón de entrada: hojas del diafragma */
-.telon { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.telon { position: fixed; inset: 0; z-index: 50; background: none; pointer-events: none; animation: telon-fuera 0s 12s forwards; } /* si algo no carga, se quita solo a los 12 segundos */
+@keyframes telon-fuera { to { visibility: hidden; } }
 .telon svg { width: 100%; height: 100%; display: block; }
 .telon.fuera { display: none; }
+@media (prefers-reduced-motion: reduce) { .telon { background: var(--papel); } .telon svg { display: none; } }
 
 /* ---------- 1. Viaje ---------- */
 .viaje { height: 1316vh; position: relative; }
