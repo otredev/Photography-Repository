@@ -77,7 +77,7 @@ const LIMPIAR = {
       entrada: txt(d.entrada, 80), principal: txt(d.principal, 60), muro: ids(d.muro, 60), pantalla: ids(d.pantalla, 12),
       inicio: ids(d.inicio, 9), seleccion: ids(d.seleccion, 24), sobre: { texto: txt((d.sobre || {}).texto, 1500), fotos: ids(dosDe(d), 2) },
       frase: { texto: txt(f.texto, 400), fotos: ids(f.fotos, 4) },
-      servicios: (Array.isArray(d.servicios) ? d.servicios : []).slice(0, 6).map((s) => ({ titulo: txt(s.titulo, 24), detalle: txt(s.detalle, 140), foto: txt(s.foto, 60) })).filter((s) => s.titulo),
+      servicios: (Array.isArray(d.servicios) ? d.servicios : []).slice(0, 6).map((s) => ({ titulo: txt(s.titulo, 24), detalle: txt(s.detalle, 400), precio: txt(s.precio, 30), foto: txt(s.foto, 60) })).filter((s) => s.titulo),
       contacto: { frase: txt(c.frase, 160), correo: txt(c.correo, 160), whatsapp: txt(c.whatsapp, 40), instagram: txt(c.instagram, 60).replace(/^@/, '') }, muestra: bool(d.muestra)
     };
   }

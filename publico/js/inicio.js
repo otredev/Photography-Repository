@@ -21,7 +21,8 @@
   const sel = hay(P.seleccion); if (sel.length) G.columnas($('.columnas'), sel); else $('.seleccion').remove();
 
   /* 4. Servicios: cada uno lleva a reservar con esa opción elegida */
-  if (P.servicios.length) $('.servicios ul').innerHTML = P.servicios.map((x, i) => '<li><h3>' + G.esc(x.titulo) + '</h3><p>' + G.esc(x.detalle) + '</p>' + (D.reservar === false ? '' : '<a href="reservar.html?servicio=' + i + '" aria-label="' + G.esc(T('Reservar') + ': ' + x.titulo) + '">' + T('Reservar') + '</a>') + '</li>').join('');
+  $('.servicios ul').dataset.n = P.servicios.length;
+  if (P.servicios.length) $('.servicios ul').innerHTML = P.servicios.map((x, i) => '<li><span class="num" aria-hidden="true">' + T('N.º {0}', '0' + (i + 1)) + '</span><h3>' + G.esc(x.titulo) + '</h3><p class="det">' + G.esc(x.detalle) + '</p><p class="precio">' + G.esc(x.precio || '') + '</p>' + (D.reservar === false ? '' : '<a class="boton" href="reservar.html?servicio=' + i + '" aria-label="' + G.esc(T('Reservar') + ': ' + x.titulo) + '">' + T('Reservar') + '</a>') + '</li>').join('');
   else $('.servicios').remove();
 
   /* 5. Contacto */

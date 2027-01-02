@@ -28,7 +28,7 @@
   /* ================= Inglés del sitio =================
      Cada texto en español guarda su traducción. Si cambias el español, vuelve a aparecer aquí como pendiente. */
   const textosSitio = () => {
-    const p = S.ajuste.portada, usadas = new Set([p.principal, ...p.muro, ...p.frase.fotos, ...(p.inicio || []), ...(p.seleccion || []), ...P.dosDe(p)]), g = [['Portada', [p.entrada, p.frase.texto, (p.sobre || {}).texto, p.contacto.frase]], ['Servicios', p.servicios.flatMap((s) => [s.titulo, s.detalle])]], cols = lista('coleccion').filter((c) => c.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const p = S.ajuste.portada, usadas = new Set([p.principal, ...p.muro, ...p.frase.fotos, ...(p.inicio || []), ...(p.seleccion || []), ...P.dosDe(p)]), g = [['Portada', [p.entrada, p.frase.texto, (p.sobre || {}).texto, p.contacto.frase]], ['Servicios', p.servicios.flatMap((s) => [s.titulo, s.detalle, s.precio])]], cols = lista('coleccion').filter((c) => c.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha));
     g.push(['Categorías', lista('categoria').sort((a, b) => a.orden - b.orden).map((c) => c.nombre)]); cols.forEach((c) => { g.push(['Colección: ' + c.titulo, [c.titulo, c.lugar, ...c.texto.split(/\n\s*\n/)]]); c.fotos.forEach((f) => usadas.add(f)); });
     g.push(['Página de reservar', [S.ajuste.agenda.nota, ...S.ajuste.negocio.tipos]], ['Paquetes', lista('paquete').filter((x) => x.publico).sort((a, b) => a.orden - b.orden).flatMap((x) => [x.nombre, x.incluye])], ['Descripciones de fotos', [...usadas].map((f) => (S.foto[f] || {}).alt)]);
     const ya = new Set(); return g.map(([n, l]) => [n, l.map((t) => (t || '').trim()).filter((t) => t && !ya.has(t) && ya.add(t))]).filter((x) => x[1].length);

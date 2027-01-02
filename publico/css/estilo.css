@@ -137,7 +137,7 @@ img { display: block; max-width: 100%; }
 .fila { position: relative; display: block; border-top: 1px solid var(--tinta); padding: clamp(14px, 1.8vw, 28px) var(--margen) clamp(20px, 2.4vw, 40px); text-decoration: none; overflow: hidden; }
 .fila:nth-last-of-type(1) { border-bottom: 1px solid var(--tinta); }
 .palabra { display: block; width: max-content; font-weight: 640; font-stretch: 62%; font-size: clamp(48px, 13vw, 260px); line-height: .92; letter-spacing: -.05em; will-change: font-stretch; }
-.detalle { display: block; margin-top: .7em; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.35; }
+.detalle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 46ch; margin-top: .7em; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.35; }
 .fila::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--holo) var(--foil) 0 / 260% 100%; transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) {
   .fila:hover::before { transform: none; }
