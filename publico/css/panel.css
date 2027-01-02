@@ -113,3 +113,4 @@ select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 
 /* permiso para publicar */
 .cand { position: absolute; left: 0; bottom: 0; width: 28px; height: 28px; display: grid; place-items: center; background: var(--rojo); color: #fff; text-decoration: none; } .tira button, .ranura { position: relative; } .ranura .cand { bottom: auto; top: 0; } .bloq img { opacity: .45; } .permiso .nota-c { margin-bottom: 4px; } .permiso .tabla li { padding: 4px 0; } .aviso-c .plano { min-height: 0; } .linea select { width: auto; }
+.servicio.solo { display: block; }

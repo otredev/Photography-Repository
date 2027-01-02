@@ -28,7 +28,7 @@
   /* ================= Inglés del sitio =================
      Cada texto en español guarda su traducción. Si cambias el español, vuelve a aparecer aquí como pendiente. */
   const textosSitio = () => {
-    const p = S.ajuste.portada, usadas = new Set([p.principal, ...p.muro, ...p.frase.fotos, ...(p.inicio || []), ...(p.seleccion || []), (p.sobre || {}).foto]), g = [['Portada', [p.entrada, p.frase.texto, (p.sobre || {}).texto, p.contacto.frase]], ['Servicios', p.servicios.flatMap((s) => [s.titulo, s.detalle])]], cols = lista('coleccion').filter((c) => c.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const p = S.ajuste.portada, usadas = new Set([p.principal, ...p.muro, ...p.frase.fotos, ...(p.inicio || []), ...(p.seleccion || []), ...P.dosDe(p)]), g = [['Portada', [p.entrada, p.frase.texto, (p.sobre || {}).texto, p.contacto.frase]], ['Servicios', p.servicios.flatMap((s) => [s.titulo, s.detalle])]], cols = lista('coleccion').filter((c) => c.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha));
     g.push(['Categorías', lista('categoria').sort((a, b) => a.orden - b.orden).map((c) => c.nombre)]); cols.forEach((c) => { g.push(['Colección: ' + c.titulo, [c.titulo, c.lugar, ...c.texto.split(/\n\s*\n/)]]); c.fotos.forEach((f) => usadas.add(f)); });
     g.push(['Página de reservar', [S.ajuste.agenda.nota, ...S.ajuste.negocio.tipos]], ['Paquetes', lista('paquete').filter((x) => x.publico).sort((a, b) => a.orden - b.orden).flatMap((x) => [x.nombre, x.incluye])], ['Descripciones de fotos', [...usadas].map((f) => (S.foto[f] || {}).alt)]);
     const ya = new Set(); return g.map(([n, l]) => [n, l.map((t) => (t || '').trim()).filter((t) => t && !ya.has(t) && ya.add(t))]).filter((x) => x[1].length);
@@ -179,7 +179,7 @@
     ed.tras = (r) => { if (r === 'mensual') $('[data-hasta]', ed.el).hidden = !d.mensual; }; alPie(v, ed, 'gasto', id, () => d, 'Gasto guardado', d.mensual ? 'Se borra de todos los meses. Si solo dejaste de pagarlo, mejor pon el último mes.' : 'El gasto se elimina de tus cuentas.'); };
 
   /* Lo nuevo que aparece en Inicio */
-  P.enUsoSinPermiso = () => { const p = S.ajuste.portada, u = new Set([p.principal, ...p.muro, ...p.pantalla, ...p.frase.fotos, ...p.servicios.map((x) => x.foto), ...(p.inicio || []), ...(p.seleccion || []), ...((p.sobre || {}).foto ? [p.sobre.foto] : []), ...lista('coleccion').flatMap((c) => c.fotos)]); return [...u].filter((x) => P.sinPermiso(x)); };
+  P.enUsoSinPermiso = () => { const p = S.ajuste.portada, u = new Set([p.principal, ...p.muro, ...p.pantalla, ...p.frase.fotos, ...p.servicios.map((x) => x.foto), ...(p.inicio || []), ...(p.seleccion || []), ...P.dosDe(p), ...lista('coleccion').flatMap((c) => c.fotos)]); return [...u].filter((x) => P.sinPermiso(x)); };
   P.tareas = () => [...(P.enUsoSinPermiso().length ? [[pl(P.enUsoSinPermiso().length, 'foto oculta', 'fotos ocultas') + ' por falta de permiso', 'Pide el permiso o quítalas del sitio', 'ir', 'sitio/fotos']] : []), ...(lista('legal').length && !lista('legal').some((x) => x.publicada) ? [['Completa y publica tus páginas legales', 'En Sitio, Legales', 'ir', 'sitio/legales']] : []), ...lista('recordatorio').filter((r) => !r.hecho && r.fecha <= P.hoy()).map((r) => [r.texto, cuandoR(r), 'recordatorio', r.id]), ...lista('cotizacion').filter((c) => c.estado === 'aceptada' && !S.reserva[c.reservaId]).map((c) => [c.nombre + ' aceptó tu cotización', 'Crea su reserva, ' + dinero(tot(c)), 'cotizacion', c.id])];
 
   Object.assign(ACC, {

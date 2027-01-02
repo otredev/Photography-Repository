@@ -61,6 +61,7 @@
   P.porque = (id) => { const f = P.S.foto[id], c = P.S.cliente[f.clienteId]; return (c ? c.nombre : 'Esa persona') + (c && c.permiso === 'no' ? ' no dio permiso para publicar' : ' todavía no dio permiso para publicar'); };
   P.candado = (id) => (P.sinPermiso(id) ? H`<s class="cand"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg></s>` : '');
   P.quienes = (v) => [['', 'Falta decir quién aparece'], ['-', 'No se reconoce a nadie'], ...Object.entries(P.S.cliente).sort((a, b) => a[1].nombre.localeCompare(b[1].nombre, 'es')).map(([id, c]) => [id, c.nombre + (c.permiso === 'si' ? ' (con permiso)' : c.permiso === 'no' ? ' (no autoriza)' : ' (sin permiso todavía)')])];
+  P.dosDe = (p) => { const s = p.sobre || {}; return Array.isArray(s.fotos) ? s.fotos : [...new Set([s.foto, ...p.frase.fotos].filter(Boolean))].slice(0, 2); }; // fotos junto a la frase de la portada
   P.ranura = (r, nombre, v) => { const f = P.S.foto[v]; return H`<button type="button" class="ranura" data-h="ranura" data-ruta="${r}">${f ? H`<img src="${f.p}" alt="${f.alt}">${P.candado(v)}` : H`<i>Sin foto</i>`}<span>${nombre}</span></button>`; };
   let elegida = null;
   P.tira = (r, l, vacio) => { const i = elegida && elegida[0] === r ? l.indexOf(elegida[1]) : -1;

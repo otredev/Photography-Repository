@@ -39,7 +39,7 @@
   }
   function ir() {
     if (!$('#vista')) return; const r = (location.hash.slice(1) || 'inicio').split('/'); const n = VISTAS[r[0]] ? r[0] : 'inicio';
-    if (n === 'sitio' && ['fotos', 'portada', 'colecciones', 'ingles', 'legales'].includes(r[1])) V.sitio = r[1];
+    if (n === 'sitio' && ['fotos', 'portada', 'camara', 'colecciones', 'ingles', 'legales'].includes(r[1])) V.sitio = r[1];
     if (r[1] && P.SUB[n]) P.SUB[n](r[1]); if (n !== ruta || r[1]) scrollTo(0, 0); ruta = n; ver();
   }
   function ver() {
@@ -96,6 +96,7 @@
       const p = V.sitio, cab = H`${titulo('Sitio', API.sitio ? H`<a class="bot claro" href="${API.sitio}${p === 'ingles' && !API.demo ? '?lang=en' : ''}" target="_blank" rel="noopener">Ver el sitio</a>` : '')}<div class="pestanas">${[['fotos', 'Fotos'], ['portada', 'Portada'], ['colecciones', 'Portafolio'], ['ingles', 'Inglés'], ['legales', 'Legales']].map(([k, t]) => H`<a href="#sitio/${k}" aria-pressed="${p === k ? 'true' : 'false'}">${t}</a>`)}</div>`;
       if (p === 'legales') return H`${cab}${P.vistaLegales()}`;
       if (p === 'ingles') return H`${cab}<div id="ed-ingles"></div>`;
+      if (p === 'camara') return H`<p class="linea"><a class="bot claro" href="#sitio/portada">Volver a Portada</a></p>${titulo('Página de la cámara', API.sitio && !API.demo ? H`<a class="bot claro" href="/dynamic" target="_blank" rel="noopener">Ver la página</a>` : '')}<div id="ed-portada"></div>`;
       if (p === 'portada') return H`${cab}<div id="ed-portada"></div>`;
       if (p === 'colecciones') {
         const cats = lista('categoria').sort((a, b) => a.orden - b.orden), cols = lista('coleccion').sort((a, b) => b.fecha.localeCompare(a.fecha));
@@ -116,7 +117,7 @@
   VISTAS.mas = () => H`${titulo('Más')}<ul class="lista">${[...SEC.filter(([id]) => !FIJAS.includes(id)), ['ajustes', 'Ajustes', AJ]].map(([id, n, d]) => H`<li><a class="fila" href="#${id}">${icono(d)}<span class="que"><b>${n}</b></span></a></li>`)}</ul>`;
   const TRAS = {
     reservas(v) { if (V.vista === 'linea') P.montarAgenda($('#ed-agenda', v)); },
-    sitio(v) { if (V.sitio === 'ingles') P.montarIngles($('#ed-ingles', v)); if (V.sitio === 'portada') montarPortada($('#ed-portada', v)); },
+    sitio(v) { if (V.sitio === 'ingles') P.montarIngles($('#ed-ingles', v)); if (V.sitio === 'portada' || V.sitio === 'camara') montarPortada($('#ed-portada', v), V.sitio === 'camara'); },
     ajustes(v) {
       const n = copiar(S.ajuste.negocio); n.tiposT = n.tipos.join('\n');
       const ed = editor($('#ed-negocio', v), n, (d) => H`${campo('nombre', 'Nombre del estudio', d.nombre, { ayuda: 'Aparece en el panel y en las entregas.', max: 80 })}${campo('moneda', 'Moneda', d.moneda, { ops: [['USD', 'Dólar'], ['MXN', 'Peso mexicano'], ['EUR', 'Euro'], ['DOP', 'Peso dominicano'], ['COP', 'Peso colombiano'], ['GTQ', 'Quetzal'], ['HNL', 'Lempira'], ['CRC', 'Colón'], ['PEN', 'Sol'], ['CLP', 'Peso chileno'], ['ARS', 'Peso argentino']] })}${campo('tiposT', 'Tipos de sesión', d.tiposT, { area: 5, ayuda: 'Uno por línea. Salen al crear una reserva.' })}<button class="bot" data-h="guarda">Guardar ajustes</button><p class="nota-c" style="margin-top:14px">Zona horaria: ${(d.zona || '').replace(/_/g, ' ')}. <button type="button" class="plano" data-h="zona">Usar la de este aparato</button></p>`,
@@ -218,7 +219,7 @@
   /* ---------- Sitio: fotos ---------- */
   function usos() {
     const u = {}, p = S.ajuste.portada, m = (id, t) => { if (id) (u[id] ||= new Set()).add(t); };
-    m(p.principal, 'Foto principal'); p.muro.forEach((x) => m(x, 'Portada')); [...p.pantalla, ...p.frase.fotos, ...p.servicios.map((s) => s.foto), ...(p.inicio || []), ...(p.seleccion || []), (p.sobre || {}).foto].forEach((x) => m(x, 'Portada'));
+    [p.principal, ...p.muro, ...p.pantalla, ...p.frase.fotos, ...p.servicios.map((s) => s.foto)].forEach((x) => m(x, 'Página de la cámara')); [...(p.inicio || []), ...(p.seleccion || []), ...P.dosDe(p)].forEach((x) => m(x, 'Portada'));
     lista('coleccion').forEach((c) => c.fotos.forEach((x) => m(x, c.titulo))); return u;
   }
   function abrirFoto(id) {
@@ -232,27 +233,31 @@
   }
 
   /* ---------- Sitio: portada ---------- */
-  function montarPortada(el) {
-    if (!portada) { portada = { d: copiar(S.ajuste.portada), sucia: false }; const d = portada.d; d.inicio ||= []; d.seleccion ||= []; d.sobre = { texto: '', foto: '', ...d.sobre }; }
-    const ed = editor(el, portada.d, (d) => H`<div class="estrecho">
-      <h2>Fotos de arriba</h2><p class="nota-c">Se ven de tres en tres y se pasan con las flechas. Mejor verticales. Si no eliges ninguna, se usan las del muro.</p>${P.tira('inicio', d.inicio)}
+  /* Las dos páginas comparten textos, servicios y contacto, que se editan en Portada.
+     Lo que solo usa la página de la cámara (/dynamic) se edita aparte, en #sitio/camara. */
+  function montarPortada(el, camara) {
+    if (!portada) { portada = { d: copiar(S.ajuste.portada), sucia: false }; const d = portada.d; d.inicio ||= []; d.seleccion ||= []; d.sobre = { texto: (d.sobre || {}).texto || '', fotos: P.dosDe(d) }; }
+    const barra = () => H`<div class="guardar"${{ crudo: portada.sucia ? '' : ' hidden' }}><span>Cambios sin guardar</span><button type="button" class="plano" data-h="deshace">Descartar</button><button type="button" class="bot" data-h="guarda">${camara ? 'Guardar página' : 'Guardar portada'}</button></div>`;
+    const ed = editor(el, portada.d, camara ? (d) => H`<div class="estrecho">
+      <p class="nota-c">Estas fotos son solo para /dynamic. Los textos, los servicios y el contacto son los mismos en las dos páginas y se editan en Portada. Si en Portada no has elegido fotos de arriba o trabajos seleccionados, se toman del muro de aquí.</p>
+      <h2>Fotos del recorrido y del muro</h2><p class="nota-c">Salen de detrás de la cámara y llenan el muro. Si son pocas, se repiten.</p>${P.tira('muro', d.muro)}
+      <h2>Foto principal</h2><p class="nota-c">Se abre a pantalla completa al final del recorrido. Mejor horizontal.</p><div class="ranuras">${P.ranura('principal', 'Foto principal', d.principal)}</div>
+      <h2>Fotos en la pantalla de la cámara</h2>${P.tira('pantalla', d.pantalla)}
+      <h2>Fotos junto a la frase grande (4)</h2>${P.tira('frase.fotos', d.frase.fotos)}
+      <h2>Foto de cada servicio</h2><div class="ranuras">${d.servicios.map((s, i) => P.ranura('servicios.' + i + '.foto', s.titulo, s.foto))}</div></div>${barra()}` : (d) => H`<div class="estrecho">
+      <h2>Fotos de arriba</h2><p class="nota-c">Se ven de tres en tres y se pasan con las flechas. Mejor verticales. Si no eliges ninguna, se eligen solas.</p>${P.tira('inicio', d.inicio)}
       <h2>Textos</h2>${campo('entrada', 'Frase de la entrada', d.entrada, { max: 80 })}${campo('frase.texto', 'Frase grande', d.frase.texto, { area: 3, max: 400 })}${campo('sobre.texto', 'Sobre ti (opcional)', d.sobre.texto, { area: 5, max: 1500, ayuda: 'Aparece debajo de la frase grande. Deja una línea en blanco entre párrafos.' })}
-      <h3>Tu foto (opcional)</h3><div class="ranuras">${P.ranura('sobre.foto', 'Tu foto', d.sobre.foto)}</div>
-      <h3>Fotos junto a la frase</h3><p class="nota-c">En la portada se ven dos; en la página de la cámara, hasta cuatro.</p>${P.tira('frase.fotos', d.frase.fotos)}
-      <h2>Trabajos seleccionados</h2><p class="nota-c">Tus mejores fotos, sin recortar. Si no eliges ninguna, se usan las primeras del muro.</p>${P.tira('seleccion', d.seleccion)}
-      <h2>Servicios</h2>${d.servicios.map((s, i) => H`<div class="servicio">${P.ranura('servicios.' + i + '.foto', 'Cambiar', s.foto)}<div>${campo('servicios.' + i + '.titulo', 'Nombre', s.titulo, { max: 24, req: true })}${campo('servicios.' + i + '.detalle', 'Descripción', s.detalle, { max: 140 })}<button type="button" class="plano" data-h="quitaS" data-i="${i}">Quitar servicio</button></div></div>`)}${d.servicios.length < 6 ? H`<button type="button" class="bot claro" data-h="masS">Agregar servicio</button>` : ''}
+      <h3>Fotos junto a la frase (2)</h3><p class="nota-c">Una puede ser tuya. Mejor verticales.</p>${P.tira('sobre.fotos', d.sobre.fotos)}
+      <h2>Trabajos seleccionados</h2><p class="nota-c">Tus mejores fotos, sin recortar. Si no eliges ninguna, se eligen solas.</p>${P.tira('seleccion', d.seleccion)}
+      <h2>Servicios</h2>${d.servicios.map((s, i) => H`<div class="servicio solo"><div>${campo('servicios.' + i + '.titulo', 'Nombre', s.titulo, { max: 24, req: true })}${campo('servicios.' + i + '.detalle', 'Descripción', s.detalle, { max: 140 })}<button type="button" class="plano" data-h="quitaS" data-i="${i}">Quitar servicio</button></div></div>`)}${d.servicios.length < 6 ? H`<button type="button" class="bot claro" data-h="masS">Agregar servicio</button>` : ''}
       <h2>Contacto</h2>${campo('contacto.frase', 'Frase', d.contacto.frase, { max: 160 })}${campo('contacto.correo', 'Correo', d.contacto.correo, { tipo: 'email', max: 160 })}${campo('contacto.whatsapp', 'WhatsApp', d.contacto.whatsapp, { tipo: 'tel', max: 40, ayuda: 'Con código de país, por ejemplo +1 555 555 0142.' })}${campo('contacto.instagram', 'Instagram', d.contacto.instagram, { max: 60, ayuda: 'Solo tu usuario, sin @.' })}
-      <h2>Página de la cámara</h2><p class="nota-c">Es la portada anterior. Sigue en la dirección /dynamic.</p>
-      <h3>Fotos del recorrido y del muro</h3>${P.tira('muro', d.muro)}
-      <h3>Foto principal</h3><p class="nota-c">Se abre a pantalla completa al final del recorrido. Mejor horizontal.</p><div class="ranuras">${P.ranura('principal', 'Foto principal', d.principal)}</div>
-      <h3>Fotos en la pantalla de la cámara</h3>${P.tira('pantalla', d.pantalla)}
-      ${marca('muestra', 'Mostrar el aviso de contenido de muestra', d.muestra, 'Quítalo cuando el sitio tenga tus fotos y tus datos.')}</div>
-      <div class="guardar"${{ crudo: portada.sucia ? '' : ' hidden' }}><span>Cambios sin guardar</span><button type="button" class="plano" data-h="deshace">Descartar</button><button type="button" class="bot" data-h="guarda">Guardar portada</button></div>`,
+      ${marca('muestra', 'Mostrar el aviso de contenido de muestra', d.muestra, 'Quítalo cuando el sitio tenga tus fotos y tus datos.')}
+      <h2>Página de la cámara</h2><p class="nota-c">Es la portada anterior y está en la dirección /dynamic. Sus fotos se editan aparte.</p><a class="bot claro" href="#sitio/camara">Editar página de la cámara</a></div>${barra()}`,
     {
       quitaS(e, b) { e.d.servicios.splice(+b.dataset.i, 1); e.ensucia(); e.pinta(); }, masS(e) { e.d.servicios.push({ titulo: '', detalle: '', foto: '' }); e.ensucia(); e.pinta(); },
-      deshace() { portada = null; ver(); }, async guarda(e, b) { if (!e.d.muro.length) return aviso('Elige al menos una foto para el muro de la página de la cámara.', true); if (!ed.valida()) return; if (await haz(b, () => pide('PUT', 'ajuste/portada', e.d))) { portada = null; ver(); aviso('Portada guardada'); } }
+      deshace() { portada = null; ver(); }, async guarda(e, b) { if (!e.d.muro.length) return aviso('Elige al menos una foto para el muro de la página de la cámara.', true); if (!ed.valida()) return; if (await haz(b, () => pide('PUT', 'ajuste/portada', e.d))) { portada = null; ver(); aviso(camara ? 'Página guardada' : 'Portada guardada'); } }
     });
-    ed.max = { 'frase.fotos': 4, pantalla: 12, muro: 60, inicio: 9, seleccion: 24 }; ed.alCambiar = () => { portada.sucia = true; $('.guardar', el).hidden = false; };
+    ed.max = { 'frase.fotos': 4, pantalla: 12, muro: 60, inicio: 9, seleccion: 24, 'sobre.fotos': 2 }; ed.alCambiar = () => { portada.sucia = true; $('.guardar', el).hidden = false; };
   }
 
   /* ---------- Sitio: colecciones y categorías ---------- */

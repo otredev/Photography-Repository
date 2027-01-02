@@ -13,7 +13,7 @@
 
   /* 2. Frase y sobre mí */
   $('.lema h1').textContent = P.entrada;
-  const s = P.sobre || {}, dos = [...new Set([s.foto, ...P.frase.fotos].filter((f) => F[f]))].slice(0, 2);
+  const s = P.sobre, dos = hay(s.fotos);
   if (!P.frase.texto && !s.texto) $('.sobre').remove();
   else { const h = $('.dice h2'); if (P.frase.texto) h.textContent = P.frase.texto; else h.remove(); parrafos(s.texto, $('.sobre .texto')); $('.dos').innerHTML = dos.map((f) => G.foto(f)).join(''); $('.dos').dataset.n = dos.length; }
 
