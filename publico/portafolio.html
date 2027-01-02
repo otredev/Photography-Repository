@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portafolio de Mariana Photographer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
+<meta name="darkreader-lock">
+<link rel="icon" href="icono-192.png">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="Fotos de bodas, quince años, retratos y cenas.">
+<link rel="preload" href="fonts/bellefair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/marca.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header>
+  <nav aria-label="Principal"><a href="portafolio.html" aria-current="page">Portafolio</a> <a href="index.html#servicios">Servicios</a></nav>
+  <a href="index.html" id="sitio">Mariana Photographer</a>
+  <nav class="der" data-idioma aria-label="Contacto"><a href="index.html#contacto">Contacto</a> <a href="reservar.html" class="a-reservar">Reservar</a></nav>
+  <button type="button" class="abre-menu" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+<!-- Menú de teléfono -->
+<dialog class="menu" id="menu" aria-label="Menú">
+  <div class="cab-m"><span>Mariana Photographer</span><button type="button" class="cierra-menu" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button></div>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="portafolio.html" aria-current="page">Portafolio</a></li>
+    <li><a href="index.html#servicios">Servicios</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="pie-m"><a class="reserva-m a-reservar" href="reservar.html">Reservar</a></div>
+</dialog>
+
+<main id="contenido" tabindex="-1"></main>
+
+<footer><p id="muestra">Las fotos y los textos de esta página son de muestra.</p><nav class="legales" data-pag="legal.html" aria-label="Legal"></nav>
+  <div class="credito">
+    <p>Orlando, FL</p>
+    <p>© <span data-ano>2027</span> Mariana Photographer</p>
+    <p><span>Desarrollado por</span> <a href="https://otredev.pages.dev/" target="_blank" rel="noopener" title="OtreDev | Web Development, Apps &amp; AI Automation in Orlando, FL">OtreDev</a></p>
+  </div>
+</footer>
+
+<!-- Visor -->
+<dialog id="visor" aria-label="Visor de fotos">
+  <div class="barra"><p id="cuenta" aria-live="polite"></p><button type="button" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button></div>
+  <div class="hojas" tabindex="0" aria-label="Fotos"></div>
+  <button type="button" class="paso ant" aria-label="Foto anterior"><svg viewBox="0 0 44 16" aria-hidden="true"><path d="M43 8H1M8 1 1 8l7 7"/></svg></button>
+  <button type="button" class="paso sig" aria-label="Foto siguiente"><svg viewBox="0 0 44 16" aria-hidden="true"><path d="M1 8h42M36 1l7 7-7 7"/></svg></button>
+</dialog>
+
+<script src="js/proteger.js"></script>
+<script src="datos.js"></script>
+<script src="js/idioma.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/galeria.js"></script>
+<script src="js/portafolio.js"></script>
+</body>
+</html>

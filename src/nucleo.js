@@ -75,6 +75,7 @@ const LIMPIAR = {
     const f = d.frase || {}, c = d.contacto || {};
     return {
       entrada: txt(d.entrada, 80), principal: txt(d.principal, 60), muro: ids(d.muro, 60), pantalla: ids(d.pantalla, 12),
+      inicio: ids(d.inicio, 9), seleccion: ids(d.seleccion, 24), sobre: { texto: txt((d.sobre || {}).texto, 1500), foto: txt((d.sobre || {}).foto, 60) },
       frase: { texto: txt(f.texto, 400), fotos: ids(f.fotos, 4) },
       servicios: (Array.isArray(d.servicios) ? d.servicios : []).slice(0, 6).map((s) => ({ titulo: txt(s.titulo, 24), detalle: txt(s.detalle, 140), foto: txt(s.foto, 60) })).filter((s) => s.titulo),
       contacto: { frase: txt(c.frase, 160), correo: txt(c.correo, 160), whatsapp: txt(c.whatsapp, 40), instagram: txt(c.instagram, 60).replace(/^@/, '') }, muestra: bool(d.muestra)
@@ -98,7 +99,7 @@ export function bloqueadas(regs) {
   regs.forEach(([t, id, f]) => { if (t !== 'foto' || !f.clienteId || f.clienteId === '-') return; const c = cl.get(f.clienteId); if (!c || c.permiso !== 'si') out.set(id, c ? c.nombre : 'esa persona'); });
   return out;
 }
-const fotosDe = (tipo, d) => (tipo === 'coleccion' ? d.fotos : tipo === 'ajuste' && d.muro ? [d.principal, ...d.muro, ...d.pantalla, ...d.frase.fotos, ...d.servicios.map((s) => s.foto)] : []);
+const fotosDe = (tipo, d) => (tipo === 'coleccion' ? d.fotos : tipo === 'ajuste' && d.muro ? [d.principal, ...d.muro, ...d.pantalla, ...d.frase.fotos, ...d.servicios.map((s) => s.foto), ...(d.inicio || []), ...(d.seleccion || []), (d.sobre || {}).foto].filter(Boolean) : []);
 
 /* ---------- API del panel ----------
    almacen: { todo(tipos), lista(tipo, padre), lee(tipo, id), guarda(tipo, id, datos, padre), borra(tipo, id) }
@@ -165,7 +166,7 @@ export async function api(metodo, partes, cuerpo, { almacen, azar, medios }) {
       if (p && p.principal === idc) throw new Falla('Es la foto principal de la portada. Elige otra antes de borrarla.', 409);
       if (p && p.muro.length === 1 && p.muro[0] === idc) throw new Falla('Es la única foto del muro. Agrega otra antes de borrarla.', 409);
       for (const [, i, c] of await almacen.todo(['coleccion'])) if (c.fotos.includes(idc)) await guarda('coleccion', i, { ...c, fotos: sin(c.fotos) });
-      if (p && JSON.stringify(p).includes('"' + idc + '"')) await guarda('ajuste', 'portada', { ...p, muro: sin(p.muro), pantalla: sin(p.pantalla), partes: undefined, frase: { ...p.frase, fotos: sin(p.frase.fotos) }, servicios: p.servicios.map((s) => ({ ...s, foto: s.foto === idc ? '' : s.foto })) });
+      if (p && JSON.stringify(p).includes('"' + idc + '"')) await guarda('ajuste', 'portada', { ...p, muro: sin(p.muro), pantalla: sin(p.pantalla), inicio: sin(p.inicio || []), seleccion: sin(p.seleccion || []), sobre: { texto: '', ...p.sobre, foto: (p.sobre || {}).foto === idc ? '' : (p.sobre || {}).foto || '' }, partes: undefined, frase: { ...p.frase, fotos: sin(p.frase.fotos) }, servicios: p.servicios.map((s) => ({ ...s, foto: s.foto === idc ? '' : s.foto })) });
       if (f) await medios.borrar([f.g, f.m, f.p].filter((x) => x.startsWith('/media/')).map((x) => x.slice(7)));
     }
     if (tipo === 'entrega') { const l = await almacen.lista('archivo', idc); await medios.borrar(l.flatMap((a) => [a.llave, a.mini]).filter(Boolean)); for (const a of l) await almacen.borra('archivo', a.id); }
@@ -175,7 +176,7 @@ export async function api(metodo, partes, cuerpo, { almacen, azar, medios }) {
   throw new Falla('No existe.', 404);
 }
 
-/* ---------- Lo que ve el público en la portada y en Colecciones ---------- */
+/* ---------- Lo que ve el público en la portada y en el portafolio ---------- */
 
 /* Inglés: de todo lo traducido manda solo lo que aparece en esa página */
 export const traducciones = (ing, o) => { const m = (ing && ing.textos) || {}, out = {}, ve = (x) => { if (typeof x === 'string') { const k = x.trim(); if (Object.hasOwn(m, k)) out[k] = m[k]; } else if (x && typeof x === 'object') Object.values(x).forEach(ve); }; ve(o); return out; };
@@ -251,10 +252,16 @@ export async function publico(almacen) {
   const sinP = bloqueadas(r), deja = (l) => l.filter((f) => !sinP.has(f)), existen = new Set(de('foto').map((x) => x[1]));
   const cols = de('coleccion').map(([t, id, c]) => [t, id, { ...c, fotos: deja(c.fotos).filter((f) => existen.has(f)) }]).filter((x) => x[2].publicada && x[2].fotos.length);
   if (portada) { portada.muro = deja(portada.muro); portada.pantalla = deja(portada.pantalla); portada.frase = { ...portada.frase, fotos: deja(portada.frase.fotos) }; portada.servicios = portada.servicios.map((s) => ({ ...s, foto: sinP.has(s.foto) ? '' : s.foto })); if (sinP.has(portada.principal)) portada.principal = portada.muro[0] || ''; }
+  if (portada) { // lo que no se ha elegido en el panel se completa con las fotos del muro
+    const F = Object.fromEntries(de('foto').map((x) => [x[1], x[2]])), ok = (l) => [...new Set(l)].filter((f) => F[f] && !sinP.has(f)), muro = ok([portada.principal, ...portada.muro]);
+    const altas = [...muro.filter((f) => F[f].h > F[f].w), ...muro.filter((f) => F[f].h <= F[f].w)]; portada.inicio = ok(portada.inicio || []); if (!portada.inicio.length) portada.inicio = altas.slice(0, 6);
+    portada.seleccion = ok(portada.seleccion || []); if (!portada.seleccion.length) { const otras = muro.filter((f) => !portada.inicio.includes(f)); portada.seleccion = (otras.length > 5 ? otras : muro).slice(0, 10); }
+    portada.sobre = { texto: '', ...portada.sobre }; portada.sobre.foto = ok([portada.sobre.foto])[0] || '';
+  }
   const usadas = new Set(cols.flatMap((x) => x[2].fotos));
-  if (portada) [portada.principal, ...portada.muro, ...portada.pantalla, ...portada.frase.fotos, ...portada.servicios.map((s) => s.foto)].forEach((x) => usadas.add(x));
+  if (portada) [portada.principal, ...portada.muro, ...portada.pantalla, ...portada.frase.fotos, ...portada.servicios.map((s) => s.foto), ...portada.inicio, ...portada.seleccion, portada.sobre.foto].forEach((x) => usadas.add(x));
   const fotos = {}; de('foto').forEach(([, id, f]) => { if (usadas.has(id) && !sinP.has(id)) fotos[id] = { w: f.w, h: f.h, alt: f.alt, g: f.g, m: f.m, p: f.p }; });
-  if (portada && ![portada.principal, ...portada.muro].some((x) => fotos[x])) { fotos.vacia = { w: 3, h: 2, alt: '', ...Object.fromEntries(['g', 'm', 'p'].map((k) => [k, "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23dcdcda'/%3E%3C/svg%3E"])) }; portada.principal = 'vacia'; } // sin ninguna foto publicable el sitio sigue en pie
+  if (portada && ![portada.principal, ...portada.muro].some((x) => fotos[x])) { fotos.vacia = { w: 3, h: 2, alt: '', ...Object.fromEntries(['g', 'm', 'p'].map((k) => [k, "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23dcdcda'/%3E%3C/svg%3E"])) }; portada.principal = 'vacia'; if (!portada.inicio.length) portada.inicio = ['vacia']; } // sin ninguna foto publicable el sitio sigue en pie
   const ag = (de('ajuste').find((x) => x[1] === 'agenda') || [])[2];
   const res = {
     fotos, portada, legales: legales(r), reservar: !!(ag && ag.activa),

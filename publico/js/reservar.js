@@ -27,6 +27,7 @@
       '<p class="resumen" data-res aria-live="polite"></p><p class="mal" role="alert" hidden></p><button class="enviar">Pedir esta fecha</button><p class="chico">Todavía no pagas nada. Uso tus datos solo para responderte.' + (d.privacidad && o.legal ? ' <a href="' + esc(o.legal + '#' + d.privacidad.id) + '">' + esc(I.en && d.privacidad.tituloEn ? d.privacidad.tituloEn : d.privacidad.titulo) + '</a>' : '') + '</p>') +
       '<button type="button" class="enviar sigue" data-sigue>Continuar</button></form></div>';
     const f = el.querySelector('form'), cal = el.querySelector('[data-cal]'), mal = el.querySelector('.mal'), res = el.querySelector('[data-res]'), hrs = el.querySelector('[data-horas]'), sig = el.querySelector('[data-sigue]');
+    if (!hayP && d.tipos[o.servicio]) f.elements.sesion.value = d.tipos[o.servicio]; // viene de un servicio de la portada
     const enPasos = () => getComputedStyle(sig.parentElement).display === 'block';
     // cambia de paso en el teléfono y lleva ahí el foco; en pantallas anchas no se nota
     function va(n, foco) { f.dataset.paso = n; marca(); if (foco && enPasos()) { el.querySelector('#rsv-' + (n - 1)).focus({ preventScroll: true }); scrollTo(0, 0); } }

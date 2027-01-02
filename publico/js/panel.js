@@ -93,7 +93,7 @@
       return H`${titulo('Clientes', H`<button class="bot" data-ac="cliente">Nuevo cliente</button>`)}<div class="buscar"><input type="search" data-q="qc" value="${V.qc}" placeholder="Buscar por nombre, teléfono o correo" aria-label="Buscar clientes"></div>${l.length ? H`<ul class="lista">${l.map((c) => { const suyas = rs.filter((r) => r.clienteId === c.id), d = suyas.reduce((s, r) => s + debe(r), 0); return H`<li><button class="fila" data-ac="cliente" data-id="${c.id}"><span class="que"><b>${c.nombre}</b><small>${[c.telefono || c.correo || 'Sin contacto', c.permiso === 'si' ? 'permite publicar' : c.permiso === 'no' ? 'no permite publicar' : ''].filter(Boolean).join(', ')}</small></span><span class="lado"><i class="est">${suyas.length ? pl(suyas.length, 'reserva', 'reservas') : 'Sin reservas'}</i>${d ? H`<small>Debe ${dinero(d)}</small>` : ''}</span></button></li>`; })}</ul>` : H`<div class="vacio"><p>${q ? 'Ningún cliente coincide con la búsqueda.' : 'Cada reserva que guardes agrega a su cliente aquí.'}</p></div>`}`;
     },
     sitio() {
-      const p = V.sitio, cab = H`${titulo('Sitio', API.sitio ? H`<a class="bot claro" href="${API.sitio}${p === 'ingles' && !API.demo ? '?lang=en' : ''}" target="_blank" rel="noopener">Ver el sitio</a>` : '')}<div class="pestanas">${[['fotos', 'Fotos'], ['portada', 'Portada'], ['colecciones', 'Colecciones'], ['ingles', 'Inglés'], ['legales', 'Legales']].map(([k, t]) => H`<a href="#sitio/${k}" aria-pressed="${p === k ? 'true' : 'false'}">${t}</a>`)}</div>`;
+      const p = V.sitio, cab = H`${titulo('Sitio', API.sitio ? H`<a class="bot claro" href="${API.sitio}${p === 'ingles' && !API.demo ? '?lang=en' : ''}" target="_blank" rel="noopener">Ver el sitio</a>` : '')}<div class="pestanas">${[['fotos', 'Fotos'], ['portada', 'Portada'], ['colecciones', 'Portafolio'], ['ingles', 'Inglés'], ['legales', 'Legales']].map(([k, t]) => H`<a href="#sitio/${k}" aria-pressed="${p === k ? 'true' : 'false'}">${t}</a>`)}</div>`;
       if (p === 'legales') return H`${cab}${P.vistaLegales()}`;
       if (p === 'ingles') return H`${cab}<div id="ed-ingles"></div>`;
       if (p === 'portada') return H`${cab}<div id="ed-portada"></div>`;
@@ -218,7 +218,7 @@
   /* ---------- Sitio: fotos ---------- */
   function usos() {
     const u = {}, p = S.ajuste.portada, m = (id, t) => { if (id) (u[id] ||= new Set()).add(t); };
-    m(p.principal, 'Foto principal'); p.muro.forEach((x) => m(x, 'Portada')); [...p.pantalla, ...p.frase.fotos, ...p.servicios.map((s) => s.foto)].forEach((x) => m(x, 'Portada'));
+    m(p.principal, 'Foto principal'); p.muro.forEach((x) => m(x, 'Portada')); [...p.pantalla, ...p.frase.fotos, ...p.servicios.map((s) => s.foto), ...(p.inicio || []), ...(p.seleccion || []), (p.sobre || {}).foto].forEach((x) => m(x, 'Portada'));
     lista('coleccion').forEach((c) => c.fotos.forEach((x) => m(x, c.titulo))); return u;
   }
   function abrirFoto(id) {
@@ -233,22 +233,26 @@
 
   /* ---------- Sitio: portada ---------- */
   function montarPortada(el) {
-    if (!portada) portada = { d: copiar(S.ajuste.portada), sucia: false };
+    if (!portada) { portada = { d: copiar(S.ajuste.portada), sucia: false }; const d = portada.d; d.inicio ||= []; d.seleccion ||= []; d.sobre = { texto: '', foto: '', ...d.sobre }; }
     const ed = editor(el, portada.d, (d) => H`<div class="estrecho">
-      <h2>Fotos del recorrido</h2><p class="nota-c">Salen de detrás de la cámara y llenan el muro del final. Pon las que quieras; si son pocas, se repiten.</p>${P.tira('muro', d.muro)}
-      <h2>Foto principal</h2><p class="nota-c">Es la que se abre a pantalla completa al final del recorrido. Mejor horizontal.</p><div class="ranuras">${P.ranura('principal', 'Foto principal', d.principal)}</div>
-      <h2>Textos</h2>${campo('entrada', 'Frase de la entrada', d.entrada, { max: 80 })}${campo('frase.texto', 'Frase grande', d.frase.texto, { area: 3, max: 400 })}
-      <h3>Fotos junto a la frase (4)</h3>${P.tira('frase.fotos', d.frase.fotos)}
-      <h2>Fotos en la pantalla de la cámara</h2>${P.tira('pantalla', d.pantalla)}
+      <h2>Fotos de arriba</h2><p class="nota-c">Se ven de tres en tres y se pasan con las flechas. Mejor verticales. Si no eliges ninguna, se usan las del muro.</p>${P.tira('inicio', d.inicio)}
+      <h2>Textos</h2>${campo('entrada', 'Frase de la entrada', d.entrada, { max: 80 })}${campo('frase.texto', 'Frase grande', d.frase.texto, { area: 3, max: 400 })}${campo('sobre.texto', 'Sobre ti (opcional)', d.sobre.texto, { area: 5, max: 1500, ayuda: 'Aparece debajo de la frase grande. Deja una línea en blanco entre párrafos.' })}
+      <h3>Tu foto (opcional)</h3><div class="ranuras">${P.ranura('sobre.foto', 'Tu foto', d.sobre.foto)}</div>
+      <h3>Fotos junto a la frase</h3><p class="nota-c">En la portada se ven dos; en la página de la cámara, hasta cuatro.</p>${P.tira('frase.fotos', d.frase.fotos)}
+      <h2>Trabajos seleccionados</h2><p class="nota-c">Tus mejores fotos, sin recortar. Si no eliges ninguna, se usan las primeras del muro.</p>${P.tira('seleccion', d.seleccion)}
       <h2>Servicios</h2>${d.servicios.map((s, i) => H`<div class="servicio">${P.ranura('servicios.' + i + '.foto', 'Cambiar', s.foto)}<div>${campo('servicios.' + i + '.titulo', 'Nombre', s.titulo, { max: 24, req: true })}${campo('servicios.' + i + '.detalle', 'Descripción', s.detalle, { max: 140 })}<button type="button" class="plano" data-h="quitaS" data-i="${i}">Quitar servicio</button></div></div>`)}${d.servicios.length < 6 ? H`<button type="button" class="bot claro" data-h="masS">Agregar servicio</button>` : ''}
       <h2>Contacto</h2>${campo('contacto.frase', 'Frase', d.contacto.frase, { max: 160 })}${campo('contacto.correo', 'Correo', d.contacto.correo, { tipo: 'email', max: 160 })}${campo('contacto.whatsapp', 'WhatsApp', d.contacto.whatsapp, { tipo: 'tel', max: 40, ayuda: 'Con código de país, por ejemplo +1 555 555 0142.' })}${campo('contacto.instagram', 'Instagram', d.contacto.instagram, { max: 60, ayuda: 'Solo tu usuario, sin @.' })}
+      <h2>Página de la cámara</h2><p class="nota-c">Es la portada anterior. Sigue en la dirección /dynamic.</p>
+      <h3>Fotos del recorrido y del muro</h3>${P.tira('muro', d.muro)}
+      <h3>Foto principal</h3><p class="nota-c">Se abre a pantalla completa al final del recorrido. Mejor horizontal.</p><div class="ranuras">${P.ranura('principal', 'Foto principal', d.principal)}</div>
+      <h3>Fotos en la pantalla de la cámara</h3>${P.tira('pantalla', d.pantalla)}
       ${marca('muestra', 'Mostrar el aviso de contenido de muestra', d.muestra, 'Quítalo cuando el sitio tenga tus fotos y tus datos.')}</div>
       <div class="guardar"${{ crudo: portada.sucia ? '' : ' hidden' }}><span>Cambios sin guardar</span><button type="button" class="plano" data-h="deshace">Descartar</button><button type="button" class="bot" data-h="guarda">Guardar portada</button></div>`,
     {
       quitaS(e, b) { e.d.servicios.splice(+b.dataset.i, 1); e.ensucia(); e.pinta(); }, masS(e) { e.d.servicios.push({ titulo: '', detalle: '', foto: '' }); e.ensucia(); e.pinta(); },
-      deshace() { portada = null; ver(); }, async guarda(e, b) { if (!e.d.muro.length) return aviso('Elige al menos una foto para el recorrido.', true); if (!ed.valida()) return; if (await haz(b, () => pide('PUT', 'ajuste/portada', e.d))) { portada = null; ver(); aviso('Portada guardada'); } }
+      deshace() { portada = null; ver(); }, async guarda(e, b) { if (!e.d.muro.length) return aviso('Elige al menos una foto para el muro de la página de la cámara.', true); if (!ed.valida()) return; if (await haz(b, () => pide('PUT', 'ajuste/portada', e.d))) { portada = null; ver(); aviso('Portada guardada'); } }
     });
-    ed.max = { 'frase.fotos': 4, pantalla: 12, muro: 60 }; ed.alCambiar = () => { portada.sucia = true; $('.guardar', el).hidden = false; };
+    ed.max = { 'frase.fotos': 4, pantalla: 12, muro: 60, inicio: 9, seleccion: 24 }; ed.alCambiar = () => { portada.sucia = true; $('.guardar', el).hidden = false; };
   }
 
   /* ---------- Sitio: colecciones y categorías ---------- */
@@ -264,7 +268,7 @@
   }
   function abrirCategorias() {
     const v = hoja('Categorías', ''), c = $('.cuerpo', v), pinta = () => { const l = lista('categoria').sort((a, b) => a.orden - b.orden);
-      pon(c, H`<p class="nota-c">Este es el orden de los filtros en la página de Colecciones.</p><ul class="cats">${l.map((x, i) => H`<li><input value="${x.nombre}" data-id="${x.id}" maxlength="60" aria-label="Nombre de ${x.nombre}"><button class="plano" data-k="sube" data-i="${i}" ${{ crudo: i ? '' : 'disabled' }}>Subir</button><button class="plano rojo" data-k="borra" data-id="${x.id}">Borrar</button></li>`)}</ul><form class="nueva"><input name="n" placeholder="Nueva categoría" aria-label="Nueva categoría" maxlength="60" required><button class="bot">Agregar</button></form>`);
+      pon(c, H`<p class="nota-c">Este es el orden de las categorías en tu portafolio.</p><ul class="cats">${l.map((x, i) => H`<li><input value="${x.nombre}" data-id="${x.id}" maxlength="60" aria-label="Nombre de ${x.nombre}"><button class="plano" data-k="sube" data-i="${i}" ${{ crudo: i ? '' : 'disabled' }}>Subir</button><button class="plano rojo" data-k="borra" data-id="${x.id}">Borrar</button></li>`)}</ul><form class="nueva"><input name="n" placeholder="Nueva categoría" aria-label="Nueva categoría" maxlength="60" required><button class="bot">Agregar</button></form>`);
       $('form', c).onsubmit = async (e) => { e.preventDefault(); if (await haz($('.nueva .bot', c), () => pide('POST', 'categoria', { nombre: $('.nueva input', c).value, orden: l.length ? l[l.length - 1].orden + 1 : 0 }))) { pinta(); ver(); } };
       $$('[data-k]', c).forEach((b) => (b.onclick = async () => { if (b.dataset.k === 'sube') { const i = +b.dataset.i, n = l.slice(); n.splice(i - 1, 0, n.splice(i, 1)[0]); await haz(b, async () => { for (let k = 0; k < n.length; k++) if (n[k].orden !== k) await pide('PUT', 'categoria/' + n[k].id, { nombre: S.categoria[n[k].id].nombre, orden: k }); }); } else if (!(await confirma('¿Borrar la categoría?', 'Solo se puede si no tiene colecciones.', 'Borrar categoría')) || !(await haz(b, () => pide('DELETE', 'categoria/' + b.dataset.id)))) return; pinta(); ver(); }));
       $$('.cats input', c).forEach((i) => (i.onchange = async () => { if (await haz(null, () => pide('PUT', 'categoria/' + i.dataset.id, { ...S.categoria[i.dataset.id], nombre: i.value }))) { aviso('Categoría guardada'); ver(); } else i.value = S.categoria[i.dataset.id].nombre; })); };

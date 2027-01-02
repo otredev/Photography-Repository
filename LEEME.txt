@@ -41,9 +41,9 @@ npm run deploy. No necesitas crear la contraseña otra vez. Tus reservas, client
 
 PRIMEROS PASOS EN EL PANEL
 1. Sitio > Fotos: sube tus fotos.
-2. Sitio > Portada: elige cuáles van en el recorrido, cuál es la principal y cambia tus datos de contacto.
+2. Sitio > Portada: elige las fotos de arriba y los trabajos seleccionados, y cambia tus textos, servicios y datos de contacto.
    Al final quita "Mostrar el aviso de contenido de muestra".
-3. Sitio > Colecciones: cambia las de ejemplo por las tuyas.
+3. Sitio > Portafolio: cambia las de ejemplo por las tuyas.
 4. Ajustes: elige tu moneda, tus tipos de sesión y revisa que la zona horaria sea la tuya.
 5. Cotizaciones > Paquetes: crea tus paquetes. Los que marques se ven en tu página de reservar.
 6. Reservas > En línea: elige tus días, tu horario y las fechas que quieres bloquear.

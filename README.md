@@ -4,7 +4,11 @@ Mariana Photographer is the website of a portrait and event photographer, with a
 
 Built with vanilla HTML, CSS and JavaScript, with no front-end framework or build step. It runs on Cloudflare Workers, with D1 for data and R2 for photos.
 
-![Home page with a spinning camera](docs/home.jpg)
+![Home page](docs/home.jpg)
+
+| Portfolio | Camera page (`/dynamic`) |
+| --- | --- |
+| ![Portfolio by category](docs/portfolio.jpg) | ![Camera that spins on scroll](docs/dynamic.jpg) |
 
 | Dashboard | Booking page |
 | --- | --- |
@@ -15,8 +19,9 @@ The public site is available in Spanish and English; the dashboard is in Spanish
 ## Features
 
 **Public site**
-- Home page with a camera that spins as you scroll while the photos spread around it
-- Collections grouped by category or date, with a full-screen viewer
+- Minimal one-page home: featured photos, selected works, services and contact
+- Portfolio with a cover per category, uncropped photo columns and a full-screen viewer
+- Alternative home at `/dynamic`, with a camera that spins as you scroll while the photos spread around it
 - Online booking that only offers free days and times
 - Private quote links that clients can accept from their phone
 - Spanish and English versions, with a language switch
@@ -30,7 +35,7 @@ The public site is available in Spanish and English; the dashboard is in Spanish
 - Editable message templates for WhatsApp and email
 - Reminders with web push notifications
 - Packages, quotes, expenses and monthly profit
-- Photo library and editors for the home page, collections, categories, services, English translations and legal pages
+- Photo library and editors for the home page, portfolio, categories, services, English translations and legal pages
 
 ## Requirements
 
@@ -81,7 +86,9 @@ src/
   push.js         Encrypted web push notifications
   semilla.js      Initial content
 publico/
-  index.html, colecciones.html, reservar.html, legal.html    Public site
+  index.html, portafolio.html, reservar.html, legal.html     Public site
+  dynamic.html                                   Home page with the 3D-style camera
+  _redirects                                     Sends /colecciones to /portafolio
   cotizacion.html, entrega.html                  Private client links
   apanel.html                                    Dashboard
   css/  js/  fonts/  img/
