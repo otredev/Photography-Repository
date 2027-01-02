@@ -1,5 +1,7 @@
 /* menu.js: menú de teléfono. Es una ventana nativa: atrapa el foco y se cierra con Atrás, Escape o la X. */
 (function () {
+  // flecha del pie: vuelve al inicio de la página
+  const s = document.querySelector('.sube'); if (s) s.addEventListener('click', () => { scrollTo({ top: 0 }); const c = document.querySelector('#contenido'); if (c) c.focus({ preventScroll: true }); });
   const m = document.querySelector('.menu'), b = document.querySelector('.abre-menu'); if (!m || !b) return;
   const calma = matchMedia('(prefers-reduced-motion: reduce)'); let espera = 0;
   const abre = () => { clearTimeout(espera); m.classList.remove('sale'); m.showModal(); document.documentElement.classList.add('con-menu'); b.setAttribute('aria-expanded', 'true'); };
